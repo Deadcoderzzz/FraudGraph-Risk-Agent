@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="blueCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17253d"/>
+      <stop offset="100%" stop-color="#111c30"/>
+    </linearGradient>
+    <linearGradient id="purpleCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b3a"/>
+      <stop offset="100%" stop-color="#15142b"/>
+    </linearGradient>
+    <linearGradient id="greenCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#112b26"/>
+      <stop offset="100%" stop-color="#0d201c"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e2112"/>
+      <stop offset="100%" stop-color="#21170d"/>
+    </linearGradient>
+    <linearGradient id="roseCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#311420"/>
+      <stop offset="100%" stop-color="#220e17"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .layer-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #f8fafc; }
+      .box-sub { font-size: 11px; fill: #94a3b8; }
+      .metric { font-size: 10.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1200" height="720" rx="16" fill="url(#bgGrad)" stroke="#1f2937" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font" font-size="20" font-weight="800" fill="#f8fafc">FraudGraph-Risk-Agent · System Architecture</text>
+  <text x="36" y="58" class="font" font-size="12" fill="#94a3b8">Offline Anti-Leakage Graph Modeling  →  Millisecond Dual-Engine Scoring  →  Async 4-Agent Investigation  →  2-Hop Feedback Loop</text>
+  <rect x="978" y="22" width="186" height="28" rx="14" fill="#0f2937" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="1071" y="40" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38bdf8">Zero Data Leakage · OOT</text>
+
+  <!-- ==================== LAYER 1: OFFLINE DATA & GRAPH MODELING ==================== -->
+  <rect x="28" y="78" width="1144" height="150" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#1e3a5f" stroke-width="1.5"/>
+  <rect x="28" y="78" width="6" height="150" rx="3" fill="#38bdf8"/>
+  <text x="46" y="100" class="font layer-label" fill="#38bdf8">01 · OFFLINE ANTI-LEAKAGE PIPELINE &amp; HETEROGENEOUS GRAPH MODELING (TRAIN-ONLY FIT)</text>
+
+  <!-- Box 1.1: Raw Data -->
+  <rect x="48" y="114" width="205" height="96" rx="9" fill="url(#blueCard)" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="64" y="138" class="font box-title">IEEE-CIS Raw Data</text>
+  <text x="64" y="157" class="font box-sub">Transaction + Identity Left Join</text>
+  <rect x="64" y="170" width="172" height="24" rx="5" fill="#0b101b" stroke="#25344f"/>
+  <text x="150" y="186" text-anchor="middle" class="mono metric" fill="#38bdf8">590,540 tx · 441 cols</text>
+
+  <!-- Arrow 1.1 -> 1.2 -->
+  <line x1="253" y1="162" x2="288" y2="162" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Box 1.2: Temporal Split & UID -->
+  <rect x="292" y="114" width="220" height="96" rx="9" fill="url(#blueCard)" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="308" y="138" class="font box-title">Temporal Split &amp; UID</text>
+  <text x="308" y="157" class="font box-sub">TransactionDT 70% / 15% / 15%</text>
+  <rect x="308" y="170" width="188" height="24" rx="5" fill="#0b101b" stroke="#25344f"/>
+  <text x="402" y="186" text-anchor="middle" class="mono metric" fill="#7dd3fc">Train-Only UID Stats · fp32</text>
+
+  <!-- Fork Arrows 1.2 -> 1.3a & 1.3b -->
+  <path d="M 512 142 L 542 142 L 542 135 L 564 135" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 512 182 L 542 182 L 542 190 L 564 190" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Box 1.3a: OptBinning -->
+  <rect x="568" y="110" width="270" height="48" rx="8" fill="url(#blueCard)" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="582" y="130" class="font box-title" font-size="12.5">OptBinning Monotonic WOE</text>
+  <text x="582" y="147" class="mono metric" fill="#7dd3fc">52 IV&gt;0.05 features · Counterfactuals</text>
+
+  <!-- Box 1.3b: Heterogeneous Graph -->
+  <rect x="568" y="166" width="270" height="48" rx="8" fill="url(#blueCard)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="582" y="186" class="font box-title" font-size="12.5">Train-Only Entity Graph</text>
+  <text x="582" y="203" class="mono metric" fill="#38bdf8">14,165 nodes · 96,291 edges · Louvain</text>
+
+  <!-- Merge Arrows 1.3 -> 1.4 -->
+  <path d="M 838 135 L 866 135 L 866 156 L 888 156" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <path d="M 838 190 L 866 190 L 866 168 L 888 168" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- Box 1.4: GBDT + Graph Models -->
+  <rect x="892" y="114" width="258" height="96" rx="9" fill="url(#blueCard)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="908" y="138" class="font box-title">XGBoost + LightGBM (+Graph)</text>
+  <text x="908" y="157" class="font box-sub">514 Features · Val Early Stop</text>
+  <rect x="908" y="170" width="226" height="24" rx="5" fill="#0b101b" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="1021" y="186" text-anchor="middle" class="mono metric" fill="#34d399">OOT AUC 0.9121 · R@2% 56.70%</text>
+
+  <!-- Connector Layer 1 -> Layer 2 -->
+  <path d="M 1021 210 L 1021 236 L 180 236 L 180 278" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- ==================== LAYER 2: ONLINE REAL-TIME SCORING & ROUTING ==================== -->
+  <rect x="28" y="250" width="1144" height="122" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#14493c" stroke-width="1.5"/>
+  <rect x="28" y="250" width="6" height="122" rx="3" fill="#10b981"/>
+  <text x="46" y="272" class="font layer-label" fill="#34d399">02 · ONLINE REAL-TIME SCORING ENGINE &amp; RISK-TIERED ROUTING (FASTAPI + PROMETHEUS)</text>
+
+  <!-- Box 2.1: FastAPI /score -->
+  <rect x="48" y="284" width="265" height="74" rx="9" fill="url(#greenCard)" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="64" y="307" class="font box-title">FastAPI Dual-Engine /score</text>
+  <text x="64" y="325" class="font box-sub">Real-Time Feature Lookup + LightGBM</text>
+  <text x="64" y="344" class="mono metric" fill="#34d399">P50 7.29ms · P99 15.21ms · /metrics</text>
+
+  <!-- Arrow 2.1 -> 2.2 -->
+  <line x1="313" y1="321" x2="354" y2="321" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Box 2.2: Threshold Router -->
+  <rect x="358" y="284" width="225" height="74" rx="9" fill="url(#amberCard)" stroke="#fbbf24" stroke-opacity="0.65"/>
+  <text x="374" y="307" class="font box-title">Risk Decision Router</text>
+  <text x="374" y="325" class="font box-sub">5-Tier Risk: MINIMAL → CRITICAL</text>
+  <text x="374" y="344" class="mono metric" fill="#fbbf24">T1 = 0.35 (GRAY) · T2 = 0.75 (BLOCK)</text>
+
+  <!-- Branch A: PASS -->
+  <line x1="583" y1="305" x2="646" y2="305" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="614" y="298" text-anchor="middle" class="mono" font-size="10" fill="#34d399">&lt;0.35</text>
+  <rect x="650" y="284" width="220" height="74" rx="9" fill="url(#greenCard)" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="666" y="307" class="font box-title">PASS · Instant Allow</text>
+  <text x="666" y="325" class="font box-sub">Fast-Path Low-Risk Clearing</text>
+  <text x="666" y="344" class="mono metric" fill="#34d399">98% Traffic · Zero LLM Cost</text>
+
+  <!-- Branch B: GRAY / BLOCK -->
+  <line x1="583" y1="337" x2="906" y2="337" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="890" y="329" text-anchor="end" class="mono" font-size="10" fill="#fbbf24">≥0.35</text>
+  <rect x="910" y="284" width="240" height="74" rx="9" fill="url(#amberCard)" stroke="#f97316" stroke-width="1.4"/>
+  <text x="926" y="307" class="font box-title">GRAY / BLOCK Async Queue</text>
+  <text x="926" y="325" class="font box-sub">Triggers Multi-Agent Forensics</text>
+  <text x="926" y="344" class="mono metric" fill="#fb923c">High-Risk 2% · Deep Investigation</text>
+
+  <!-- Connector Layer 2 -> Layer 3 -->
+  <path d="M 1030 358 L 1030 382 L 135 382 L 135 426" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== LAYER 3: LANGGRAPH 4-AGENT & HARNESS ==================== -->
+  <rect x="28" y="394" width="1144" height="158" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#3730a3" stroke-width="1.5"/>
+  <rect x="28" y="394" width="6" height="158" rx="3" fill="#818cf8"/>
+  <text x="46" y="416" class="font layer-label" fill="#a78bfa">03 · LANGGRAPH 4-AGENT INVESTIGATION WORKFLOW &amp; HARNESS SAFETY GOVERNANCE</text>
+
+  <!-- Agent 1: Triage -->
+  <rect x="48" y="430" width="175" height="106" rx="9" fill="url(#purpleCard)" stroke="#818cf8" stroke-opacity="0.55"/>
+  <text x="62" y="453" class="font box-title">1. TriageAgent</text>
+  <text x="62" y="472" class="font box-sub">Parse Score &amp; Entities</text>
+  <text x="62" y="490" class="font box-sub">Select 2–3 Hop Depth</text>
+  <text x="62" y="520" class="mono metric" fill="#c4b5fd">triage-v1.2</text>
+
+  <line x1="223" y1="483" x2="250" y2="483" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Agent 2: GraphTrace -->
+  <rect x="254" y="430" width="200" height="106" rx="9" fill="url(#purpleCard)" stroke="#818cf8" stroke-opacity="0.55"/>
+  <text x="268" y="453" class="font box-title">2. GraphTraceAgent</text>
+  <text x="268" y="472" class="font box-sub">2–3 Hop Entity Subgraph</text>
+  <text x="268" y="490" class="font box-sub">langchain[mcp] Cypher</text>
+  <text x="268" y="520" class="mono metric" fill="#c4b5fd">mcp-neo4j-cypher</text>
+
+  <line x1="454" y1="483" x2="481" y2="483" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Agent 3: Explain -->
+  <rect x="485" y="430" width="210" height="106" rx="9" fill="url(#purpleCard)" stroke="#818cf8" stroke-opacity="0.55"/>
+  <text x="499" y="453" class="font box-title">3. ExplainAgent</text>
+  <text x="499" y="472" class="font box-sub">OptBinning Counterfactual</text>
+  <text x="499" y="490" class="font box-sub">LightRAG + Milvus Lite</text>
+  <text x="499" y="520" class="mono metric" fill="#c4b5fd">15 Fraud SOP Docs</text>
+
+  <line x1="695" y1="483" x2="722" y2="483" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Agent 4: Policy -->
+  <rect x="726" y="430" width="195" height="106" rx="9" fill="url(#purpleCard)" stroke="#818cf8" stroke-opacity="0.55"/>
+  <text x="740" y="453" class="font box-title">4. PolicyAgent</text>
+  <text x="740" y="472" class="font box-sub">DeepSeek Structured JSON</text>
+  <text x="740" y="490" class="font box-sub">YAML &amp; DSL Rule Drafts</text>
+  <text x="740" y="520" class="mono metric" fill="#c4b5fd">~1,253 tok · 3.07s avg</text>
+
+  <line x1="921" y1="483" x2="948" y2="483" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
+
+  <!-- Harness Guard -->
+  <rect x="952" y="430" width="198" height="106" rx="9" fill="url(#roseCard)" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="966" y="453" class="font box-title">Harness Guard</text>
+  <text x="966" y="472" class="mono metric" fill="#fda4af">✓ Cypher Whitelist 6/6</text>
+  <text x="966" y="490" class="mono metric" fill="#fda4af">✓ 30s / 6-Step Budget</text>
+  <text x="966" y="508" class="mono metric" fill="#34d399">✓ 100% Anti-Hallucination</text>
+  <text x="966" y="526" class="mono metric" fill="#cbd5e1">✓ SHA-256 Audit Root</text>
+
+  <!-- Connector Layer 3 -> Layer 4 -->
+  <line x1="1051" y1="536" x2="1051" y2="604" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
+  <line x1="600" y1="552" x2="600" y2="604" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- ==================== LAYER 4: CLOSED-LOOP FEEDBACK & WORKBENCH ==================== -->
+  <rect x="28" y="574" width="1144" height="122" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#4c1d3d" stroke-width="1.5"/>
+  <rect x="28" y="574" width="6" height="122" rx="3" fill="#f43f5e"/>
+  <text x="46" y="596" class="font layer-label" fill="#fb7185">04 · CLOSED-LOOP WRITEBACK, OBSERVABILITY &amp; ZERO-CDN FORENSICS WORKBENCH</text>
+
+  <!-- Box 4.1: Feedback Writeback -->
+  <rect x="48" y="608" width="335" height="74" rx="9" fill="url(#roseCard)" stroke="#fb7185" stroke-opacity="0.6"/>
+  <text x="64" y="631" class="font box-title">Label Writeback &amp; 2-Hop Propagation</text>
+  <text x="64" y="649" class="font box-sub">POST /feedback → Local Graph / Neo4j Sync</text>
+  <text x="64" y="668" class="mono metric" fill="#fda4af">Confirmed Fraud → Hop-1 (+0.35) → Hop-2 (+0.15)</text>
+
+  <!-- Box 4.2: Forensics Workbench -->
+  <rect x="415" y="608" width="365" height="74" rx="9" fill="url(#blueCard)" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="431" y="631" class="font box-title">Interactive Forensics Workbench (GitHub Pages)</text>
+  <text x="431" y="649" class="font box-sub">⌘K Search · ROC/PR · Graph Canvas · What-If · Trace</text>
+  <text x="431" y="668" class="mono metric" fill="#7dd3fc">Single-File 288 KB · Zero CDN · JSON Hot-Reload</text>
+
+  <!-- Box 4.3: Drift & Regression Suite -->
+  <rect x="812" y="608" width="338" height="74" rx="9" fill="url(#greenCard)" stroke="#34d399" stroke-opacity="0.6"/>
+  <text x="828" y="631" class="font box-title">Regression Test Suite &amp; Drift Monitor</text>
+  <text x="828" y="649" class="font box-sub">Top-15 Jensen-Shannon Drift · Grafana Metrics</text>
+  <text x="828" y="668" class="mono metric" fill="#34d399">5/5 Test Suite PASS · XGB PSI 0.0531</text>
+
+  <!-- Closed-Loop Dashed Return Arrow: Feedback Writeback -> Train-Only Entity Graph (clean non-overlapping routing) -->
+  <path d="M 48 645 L 14 645 L 14 221 L 703 221 L 703 216" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowRose)"/>
+  <rect x="6" y="370" width="18" height="122" rx="4" fill="#0b101b" stroke="#fb7185" stroke-opacity="0.6"/>
+  <text x="19" y="431" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#fda4af" transform="rotate(-90 19 431)">CLOSED-LOOP FEEDBACK</text>
+</svg>
