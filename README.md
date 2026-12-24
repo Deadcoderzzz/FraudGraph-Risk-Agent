@@ -79,22 +79,9 @@
 
 ## 🏗️ 系统架构
 
-```mermaid
-flowchart LR
-    A[IEEE-CIS 原始交易/身份数据<br/>590,540 笔] -->|TransactionDT 严格升序 70/15/15| B[防泄露预处理 & UID 统计<br/>data/preprocess.py]
-    B --> C1[OptBinning 单调分箱<br/>52 个 IV>0.05 WOE & 反事实]
-    B --> C2[Train-Only 异构共现图谱<br/>14,165 节点 / 96,291 边]
-    C1 & C2 --> D[XGBoost + LightGBM<br/>三组消融建模]
-    D --> E[FastAPI /score 毫秒级初筛<br/>P50 7.29ms · P99 15.21ms]
-    E -->|score < 0.35| F[PASS 直接放行]
-    E -->|0.35 ≤ score < 0.75 GRAY<br/>score ≥ 0.75 BLOCK| G[LangGraph 四智能体异步研判]
-    G --> G1[TriageAgent] --> G2[GraphTraceAgent<br/>2-3 跳溯源 & langchain.mcp]
-    G2 --> G3[ExplainAgent<br/>OptBinning 反事实 + LightRAG/Milvus Lite]
-    G3 --> G4[PolicyAgent<br/>结构化报告 + YAML/DSL 规则草案]
-    G4 --> H[Harness 三道治理护栏<br/>Cypher 白名单 / 预算 / 无幻觉校验]
-    H --> I[确认欺诈标签回写 & 2 跳风险传导<br/>feedback_loop/writeback.py]
-    I -.-> C2
-```
+<div align="center">
+  <img src="docs/architecture.svg" alt="FraudGraph-Risk-Agent System Architecture" width="100%" />
+</div>
 
 ---
 
