@@ -1,0 +1,327 @@
+{
+  "community_id": 0,
+  "community_size": 2222,
+  "community_train_tx_count": 47690,
+  "community_train_fraud_count": 5359,
+  "community_historical_fraud_rate": 0.112372,
+  "node_count": 14,
+  "edge_count": 28,
+  "nodes": [
+    {
+      "id": "TX_3320414",
+      "node_type": "transaction",
+      "split": "train",
+      "amount": 55.59,
+      "transaction_dt": 8204507,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    },
+    {
+      "id": "CARD_ADD8EA",
+      "node_type": "card",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 0.001241,
+      "degree_centrality": 0.018286,
+      "risk_score": 0.0661,
+      "is_fraud": 0
+    },
+    {
+      "id": "DEVICE_641B35",
+      "node_type": "device",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 4.4e-05,
+      "degree_centrality": 0.001483,
+      "risk_score": 0.0556,
+      "is_fraud": 0
+    },
+    {
+      "id": "EMAIL_gmail.co_744B",
+      "node_type": "email",
+      "community_id": 2,
+      "community_size": 2667,
+      "pagerank": 0.117241,
+      "degree_centrality": 0.652994,
+      "risk_score": 0.044,
+      "is_fraud": 0
+    },
+    {
+      "id": "TX_3320543",
+      "node_type": "transaction",
+      "split": "train",
+      "amount": 13.17,
+      "transaction_dt": 8206689,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    },
+    {
+      "id": "CARD_2172F3",
+      "node_type": "card",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 0.00018,
+      "degree_centrality": 0.004095,
+      "risk_score": 0.3333,
+      "is_fraud": 1
+    },
+    {
+      "id": "TX_3320552",
+      "node_type": "transaction",
+      "split": "train",
+      "amount": 13.17,
+      "transaction_dt": 8206756,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    },
+    {
+      "id": "CARD_A90A0A",
+      "node_type": "card",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 0.001231,
+      "degree_centrality": 0.020545,
+      "risk_score": 0.096,
+      "is_fraud": 0
+    },
+    {
+      "id": "TX_3488979",
+      "node_type": "transaction",
+      "split": "oot",
+      "amount": 46.72,
+      "transaction_dt": 13153151,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    },
+    {
+      "id": "CARD_E214DA",
+      "node_type": "card",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 4.8e-05,
+      "degree_centrality": 0.002189,
+      "risk_score": 0.1,
+      "is_fraud": 0
+    },
+    {
+      "id": "EMAIL_hotmail._29D9",
+      "node_type": "email",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 0.024695,
+      "degree_centrality": 0.268286,
+      "risk_score": 0.0534,
+      "is_fraud": 0
+    },
+    {
+      "id": "TX_3488982",
+      "node_type": "transaction",
+      "split": "oot",
+      "amount": 46.72,
+      "transaction_dt": 13153240,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    },
+    {
+      "id": "CARD_BF2743",
+      "node_type": "card",
+      "community_id": 0,
+      "community_size": 2222,
+      "pagerank": 0.004696,
+      "degree_centrality": 0.038478,
+      "risk_score": 0.0383,
+      "is_fraud": 0
+    },
+    {
+      "id": "TX_3490237",
+      "node_type": "transaction",
+      "split": "oot",
+      "amount": 35.35,
+      "transaction_dt": 13191325,
+      "community_id": 0,
+      "community_size": 2222,
+      "risk_score": 0.1124,
+      "is_fraud": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "TX_3320414",
+      "target": "CARD_ADD8EA",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320414",
+      "target": "DEVICE_641B35",
+      "relation": "uses_device",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320414",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320543",
+      "target": "CARD_2172F3",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320543",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320552",
+      "target": "CARD_A90A0A",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3320552",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "TX_3488979",
+      "target": "CARD_E214DA",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3488979",
+      "target": "EMAIL_hotmail._29D9",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "TX_3488982",
+      "target": "CARD_BF2743",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3488982",
+      "target": "EMAIL_hotmail._29D9",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "TX_3490237",
+      "target": "CARD_BF2743",
+      "relation": "uses_card",
+      "weight": 1
+    },
+    {
+      "source": "TX_3490237",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "uses_email",
+      "weight": 1
+    },
+    {
+      "source": "CARD_2172F3",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "co_occurred_in_train",
+      "weight": 141
+    },
+    {
+      "source": "CARD_2172F3",
+      "target": "EMAIL_hotmail._29D9",
+      "relation": "co_occurred_in_train",
+      "weight": 94
+    },
+    {
+      "source": "CARD_ADD8EA",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "co_occurred_in_train",
+      "weight": 697
+    },
+    {
+      "source": "CARD_ADD8EA",
+      "target": "EMAIL_hotmail._29D9",
+      "relation": "co_occurred_in_train",
+      "weight": 834
+    },
+    {
+      "source": "CARD_ADD8EA",
+      "target": "DEVICE_641B35",
+      "relation": "co_occurred_in_train",
+      "weight": 3
+    },
+    {
+      "source": "CARD_E214DA",
+      "target": "EMAIL_gmail.co_744B",
+      "relation": "co_occurred_in_train",
+      "weight": 25
+    },
+    {
+      "source": "CARD_E214DA",
+      "target": "EMAIL_hotmail._29D9",
+      "relation": "co_occurred_in_train",
+      "weight": 27
+    },
+    {
+      "source": "EMAIL_gmail.co_744B",
+      "target": "CARD_BF2743",
+      "relation": "co_occurred_in_train",
+      "weight": 2811
+    },
+    {
+      "source": "EMAIL_gmail.co_744B",
+      "target": "CARD_A90A0A",
+      "relation": "co_occurred_in_train",
+      "weight": 771
+    },
+    {
+      "source": "EMAIL_gmail.co_744B",
+      "target": "DEVICE_641B35",
+      "relation": "co_occurred_in_train",
+      "weight": 29
+    },
+    {
+      "source": "EMAIL_hotmail._29D9",
+      "target": "CARD_BF2743",
+      "relation": "co_occurred_in_train",
+      "weight": 3069
+    },
+    {
+      "source": "EMAIL_hotmail._29D9",
+      "target": "CARD_A90A0A",
+      "relation": "co_occurred_in_train",
+      "weight": 806
+    },
+    {
+      "source": "EMAIL_hotmail._29D9",
+      "target": "DEVICE_641B35",
+      "relation": "co_occurred_in_train",
+      "weight": 16
+    },
+    {
+      "source": "CARD_BF2743",
+      "target": "DEVICE_641B35",
+      "relation": "co_occurred_in_train",
+      "weight": 23
+    },
+    {
+      "source": "CARD_A90A0A",
+      "target": "DEVICE_641B35",
+      "relation": "co_occurred_in_train",
+      "weight": 3
+    }
+  ]
+}

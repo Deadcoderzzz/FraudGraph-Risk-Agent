@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  neo4j:
+    image: neo4j:5.20-community
+    container_name: fraudgraph-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-fraudgraph123}
+      - NEO4J_PLUGINS=["graph-data-science","apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=gds.*,apoc.*
+    volumes:
+      - neo4j_data:/data
+
+  milvus:
+    image: milvusdb/milvus:v2.4.5
+    container_name: fraudgraph-milvus
+    command: ["milvus", "run", "standalone"]
+    environment:
+      - ETCD_USE_EMBED=true
+      - COMMON_STORAGETYPE=local
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - milvus_data:/var/lib/milvus
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: fraudgraph-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: fraudgraph-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+
+volumes:
+  neo4j_data:
+  milvus_data:

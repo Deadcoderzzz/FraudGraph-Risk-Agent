@@ -1,0 +1,505 @@
+{
+  "generated_at_utc": "2026-12-24T03:30:41.573284+00:00",
+  "note": "Real OptBinning WOE bins + LogisticRegression log-odds marginal weights fitted on train_woe for browser What-If approximation.",
+  "intercept": -3.112062,
+  "features": {
+    "C8": {
+      "iv": 0.628306,
+      "log_odds_weight": -0.308329,
+      "bins": [
+        {
+          "bin": "(-inf, 0.50)",
+          "count": 304380,
+          "fraud_rate": 0.021312,
+          "woe": 0.51514
+        },
+        {
+          "bin": "[0.50, 1.50)",
+          "count": 82837,
+          "fraud_rate": 0.041443,
+          "woe": -0.17068
+        },
+        {
+          "bin": "[1.50, inf)",
+          "count": 26161,
+          "fraud_rate": 0.176522,
+          "woe": -1.771705
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "C10": {
+      "iv": 0.603647,
+      "log_odds_weight": -0.018906,
+      "bins": [
+        {
+          "bin": "(-inf, 0.50)",
+          "count": 308541,
+          "fraud_rate": 0.021628,
+          "woe": 0.500126
+        },
+        {
+          "bin": "[0.50, 1.50)",
+          "count": 79684,
+          "fraud_rate": 0.043258,
+          "woe": -0.215452
+        },
+        {
+          "bin": "[1.50, inf)",
+          "count": 25153,
+          "fraud_rate": 0.175645,
+          "woe": -1.765658
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "TransactionAmt_decimal": {
+      "iv": 0.544202,
+      "log_odds_weight": -0.13043,
+      "bins": [
+        {
+          "bin": "(-inf, 0.00)",
+          "count": 216785,
+          "fraud_rate": 0.036086,
+          "woe": -0.02671
+        },
+        {
+          "bin": "[0.00, 0.51)",
+          "count": 48012,
+          "fraud_rate": 0.064296,
+          "woe": -0.634
+        },
+        {
+          "bin": "[0.51, 0.95)",
+          "count": 25346,
+          "fraud_rate": 0.102225,
+          "woe": -1.139053
+        },
+        {
+          "bin": "[0.95, inf)",
+          "count": 123235,
+          "fraud_rate": 0.008415,
+          "woe": 1.457516
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "C5": {
+      "iv": 0.541896,
+      "log_odds_weight": -0.973464,
+      "bins": [
+        {
+          "bin": "(-inf, 0.50)",
+          "count": 265860,
+          "fraud_rate": 0.050214,
+          "woe": -0.37186
+        },
+        {
+          "bin": "[0.50, 1.50)",
+          "count": 83217,
+          "fraud_rate": 0.006753,
+          "woe": 1.679134
+        },
+        {
+          "bin": "[1.50, inf)",
+          "count": 64301,
+          "fraud_rate": 0.009735,
+          "woe": 1.310403
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "R_emaildomain": {
+      "iv": 0.533188,
+      "log_odds_weight": -0.616887,
+      "bins": [
+        {
+          "bin": "['att.net' 'centurylink.net' 'cableone.net' 'bellsouth.net' 'cfl.rr.com'\n 'frontier.com' 'frontiernet.net' 'gmail' 'embarqmail.com' 'juno.com'\n 'mac.com' 'live.fr' 'hotmail.de' 'hotmail.fr' 'hotmail.co.uk' 'gmx.de'\n 'twc.com' 'verizon.net' 'web.de' 'windstream.net' 'yahoo.co.jp'\n 'yahoo.co.uk' 'scranton.edu' 'suddenlink.net' 'q.com' 'roadrunner.com'\n 'rocketmail.com' 'sc.rr.com' 'servicios-ta.com' 'ptd.net' 'netzero.net'\n 'netzero.com' 'yahoo.de' 'msn.com' 'sbcglobal.net' 'me.com'\n 'prodigy.net.mx' 'optonline.net' 'yahoo.com.mx' 'comcast.net' 'cox.net'\n 'yahoo.es' 'anonymous.com' 'live.com.mx' 'aim.com' 'aol.com' 'live.com'\n 'ymail.com' 'charter.net' 'yahoo.com' 'yahoo.fr']",
+          "count": 36338,
+          "fraud_rate": 0.030959,
+          "woe": 0.131838
+        },
+        {
+          "bin": "['hotmail.com' 'hotmail.es']",
+          "count": 20691,
+          "fraud_rate": 0.075975,
+          "woe": -0.813461
+        },
+        {
+          "bin": "['earthlink.net' 'gmail.com' 'icloud.com' 'outlook.es' 'outlook.com'\n 'mail.com' 'protonmail.com']",
+          "count": 46012,
+          "fraud_rate": 0.113731,
+          "woe": -1.258612
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 310337,
+          "fraud_rate": 0.021293,
+          "woe": 0.51606
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "ProductCD": {
+      "iv": 0.514384,
+      "log_odds_weight": 0.544273,
+      "bins": [
+        {
+          "bin": "['W']",
+          "count": 297911,
+          "fraud_rate": 0.020781,
+          "woe": 0.540903
+        },
+        {
+          "bin": "['R']",
+          "count": 30144,
+          "fraud_rate": 0.034965,
+          "woe": 0.006008
+        },
+        {
+          "bin": "['H' 'S']",
+          "count": 35317,
+          "fraud_rate": 0.048277,
+          "woe": -0.330476
+        },
+        {
+          "bin": "['C']",
+          "count": 50006,
+          "fraud_rate": 0.111747,
+          "woe": -1.238771
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "D5": {
+      "iv": 0.461463,
+      "log_odds_weight": -0.310954,
+      "bins": [
+        {
+          "bin": "(-inf, 1.50)",
+          "count": 55601,
+          "fraud_rate": 0.096743,
+          "woe": -1.077844
+        },
+        {
+          "bin": "[1.50, 5.50)",
+          "count": 21675,
+          "fraud_rate": 0.034879,
+          "woe": 0.008577
+        },
+        {
+          "bin": "[5.50, 12.50)",
+          "count": 26379,
+          "fraud_rate": 0.016604,
+          "woe": 0.769567
+        },
+        {
+          "bin": "[12.50, inf)",
+          "count": 85833,
+          "fraud_rate": 0.011604,
+          "woe": 1.132945
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 223890,
+          "fraud_rate": 0.031127,
+          "woe": 0.126267
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "D8": {
+      "iv": 0.458215,
+      "log_odds_weight": -0.520956,
+      "bins": [
+        {
+          "bin": "(-inf, 26.02)",
+          "count": 25342,
+          "fraud_rate": 0.158393,
+          "woe": -1.641562
+        },
+        {
+          "bin": "[26.02, inf)",
+          "count": 30845,
+          "fraud_rate": 0.047528,
+          "woe": -0.314052
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 357191,
+          "fraud_rate": 0.025359,
+          "woe": 0.337142
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "C4": {
+      "iv": 0.441256,
+      "log_odds_weight": 0.379337,
+      "bins": [
+        {
+          "bin": "(-inf, 0.50)",
+          "count": 309111,
+          "fraud_rate": 0.020721,
+          "woe": 0.543889
+        },
+        {
+          "bin": "[0.50, inf)",
+          "count": 104267,
+          "fraud_rate": 0.078002,
+          "woe": -0.841981
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "card3": {
+      "iv": 0.439768,
+      "log_odds_weight": -0.35763,
+      "bins": [
+        {
+          "bin": "(-inf, 179.50)",
+          "count": 369983,
+          "fraud_rate": 0.025236,
+          "woe": 0.342117
+        },
+        {
+          "bin": "[179.50, inf)",
+          "count": 42574,
+          "fraud_rate": 0.1216,
+          "woe": -1.33443
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 821,
+          "fraud_rate": 0.029233,
+          "woe": 0.191006
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "C12": {
+      "iv": 0.436278,
+      "log_odds_weight": -0.182493,
+      "bins": [
+        {
+          "bin": "(-inf, 0.50)",
+          "count": 350517,
+          "fraud_rate": 0.023654,
+          "woe": 0.408506
+        },
+        {
+          "bin": "[0.50, inf)",
+          "count": 62861,
+          "fraud_rate": 0.099378,
+          "woe": -1.107639
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    },
+    "M4": {
+      "iv": 0.432288,
+      "log_odds_weight": -0.140965,
+      "bins": [
+        {
+          "bin": "['M1']",
+          "count": 35753,
+          "fraud_rate": 0.026655,
+          "woe": 0.285963
+        },
+        {
+          "bin": "['M0']",
+          "count": 134704,
+          "fraud_rate": 0.038009,
+          "woe": -0.08062
+        },
+        {
+          "bin": "['M2']",
+          "count": 42774,
+          "fraud_rate": 0.109506,
+          "woe": -1.215995
+        },
+        {
+          "bin": "Special",
+          "count": 0,
+          "fraud_rate": 0.0,
+          "woe": 0.0
+        },
+        {
+          "bin": "Missing",
+          "count": 200147,
+          "fraud_rate": 0.018891,
+          "woe": 0.638197
+        },
+        {
+          "bin": "",
+          "count": 413378,
+          "fraud_rate": 0.035169,
+          "woe": 0.0
+        }
+      ]
+    }
+  }
+}

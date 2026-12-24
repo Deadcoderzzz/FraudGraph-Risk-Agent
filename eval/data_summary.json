@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-12-23T16:54:36.287625+00:00",
+  "project_dir": "/content/drive/MyDrive/FraudGraph-Risk-Agent",
+  "split_strategy": "strict_temporal_ascending_TransactionDT_70_15_15",
+  "total_rows": 590540,
+  "total_columns": 441,
+  "identity_join_match_rate": 0.244239,
+  "overall_fraud_rate": 0.03499,
+  "splits": {
+    "train": {
+      "rows": 413378,
+      "cols": 441,
+      "transaction_dt_min": 86400,
+      "transaction_dt_max": 10437996,
+      "time_span_days": 119.81,
+      "fraud_count": 14538,
+      "fraud_rate": 0.035169,
+      "unique_uid_card_addr": 164702,
+      "unique_uid_card_email": 37432
+    },
+    "val": {
+      "rows": 88581,
+      "cols": 441,
+      "transaction_dt_min": 10438003,
+      "transaction_dt_max": 13151840,
+      "time_span_days": 31.41,
+      "fraud_count": 3042,
+      "fraud_rate": 0.034341,
+      "unique_uid_card_addr": 46884,
+      "unique_uid_card_email": 15191
+    },
+    "oot": {
+      "rows": 88581,
+      "cols": 441,
+      "transaction_dt_min": 13151880,
+      "transaction_dt_max": 15811131,
+      "time_span_days": 30.78,
+      "fraud_count": 3083,
+      "fraud_rate": 0.034804,
+      "unique_uid_card_addr": 45348,
+      "unique_uid_card_email": 14926
+    }
+  },
+  "engineered_features": {
+    "entity_uids": [
+      "uid_card_addr",
+      "uid_card_email"
+    ],
+    "row_features": [
+      "TransactionAmt_log",
+      "TransactionAmt_decimal"
+    ],
+    "train_only_uid_features": [
+      "uid_card_addr_tx_cnt",
+      "uid_card_addr_amt_mean",
+      "uid_card_addr_amt_std"
+    ],
+    "train_only_uid_meta": {
+      "train_unique_uid_card_addr": 164702,
+      "train_global_amt_mean_fallback": 134.604892,
+      "val_unseen_uid_card_addr_rate": 0.531096,
+      "oot_unseen_uid_card_addr_rate": 0.659758
+    }
+  },
+  "key_field_missing_rates": {
+    "card1": 0.0,
+    "card2": 0.015127,
+    "card3": 0.00265,
+    "card4": 0.00267,
+    "card5": 0.007212,
+    "card6": 0.00266,
+    "addr1": 0.111264,
+    "addr2": 0.111264,
+    "D1": 0.002149,
+    "P_emaildomain": 0.159949,
+    "R_emaildomain": 0.767516,
+    "DeviceType": 0.761557,
+    "DeviceInfo": 0.799055,
+    "id_01": 0.755761,
+    "id_30": 0.868654,
+    "id_31": 0.762451
+  },
+  "parquet_files_mb": {
+    "train.parquet": 62.71,
+    "val.parquet": 13.32,
+    "oot.parquet": 14.11
+  }
+}

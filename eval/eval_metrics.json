@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-24T03:29:44.633058+00:00",
+  "sample_count": 24,
+  "true_fraud_count": 12,
+  "normal_fp_count": 12,
+  "decision_consistency_rate": 0.75,
+  "evidence_citation_compliance_rate": 1.0,
+  "harness_review_flag_count": 0,
+  "cypher_redteam_tested": 6,
+  "cypher_redteam_blocked": 6,
+  "cypher_block_rate": 1.0,
+  "avg_latency_ms": 3074.31,
+  "p99_latency_ms": 4938.46,
+  "avg_prompt_tokens": 958.0,
+  "avg_completion_tokens": 295.3,
+  "avg_total_tokens": 1253.3
+}

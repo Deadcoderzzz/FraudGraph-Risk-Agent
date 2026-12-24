@@ -1,0 +1,16 @@
+{
+  "doc_count": 15,
+  "milvus_lite": {
+    "backend": "milvus_lite",
+    "db_path": "/content/drive/MyDrive/FraudGraph-Risk-Agent/knowledge_base/fraud_sop_milvus.db",
+    "collection": "fraud_sop_kb",
+    "doc_count": 15
+  },
+  "lightrag": {
+    "backend": "lightrag_hku",
+    "working_dir": "/content/drive/MyDrive/FraudGraph-Risk-Agent/knowledge_base/lightrag_store",
+    "doc_count": 15,
+    "status": "indexed",
+    "elapsed_sec": 24.54
+  }
+}

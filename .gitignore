@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets & Credentials
+.env
+kaggle.json
+*.pem
+*.key
+
+# Large Raw & Processed Data (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local Vector DB / Milvus Lite & LightRAG runtime files
+*.db
+*.db.lock
+milvus_*.db
+knowledge_base/lightrag_store/
+knowledge_base/fraud_sop_milvus.db
+
+# Trained Model Artifacts (exclude large binaries from git)
+models/*.pkl
+models/*.joblib
+models/*.json
+models/*.txt
+models/*.cbm
+!models/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
