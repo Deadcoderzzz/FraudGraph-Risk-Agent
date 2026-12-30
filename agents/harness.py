@@ -1,17 +1,11 @@
 """
-FraudGraph-Risk-Agent - Stage 3: Harness Governance & Safety Interceptors
+FraudGraph-Risk-Agent v2.0 - Harness Governance & Safety Interceptors
 
-Implements 3 real runtime interceptors:
-1. Read-Only Cypher Whitelist Validator:
-   Blocks any write/mutation Cypher keywords (`CREATE`, `MERGE`, `DELETE`, `DETACH`,
-   `SET`, `REMOVE`, `DROP`, `LOAD CSV`, `CALL dbms`, `CALL apoc.periodic`, etc.)
-   and enforces read-only MATCH/RETURN/WITH/OPTIONAL MATCH/CALL gds.*.stream forms.
-2. Execution Budget Controller:
-   Enforces max wall-clock timeout (30s) and max step count (6 steps).
-3. Evidence Citation Anti-Hallucination Validator:
-   Verifies every TransactionID and masked entity ID (`CARD_*`, `DEV_*`, `EMAIL_*`,
-   `ADDR_*`, `TX_*`) cited in the PolicyAgent report exists verbatim in the
-   GraphTraceAgent returned context; flags any unverified ID for mandatory review.
+Implements 4 real runtime interceptors:
+1. Read-Only Cypher Whitelist Validator (`validate_readonly_cypher`)
+2. Read-Only SQL Whitelist Validator (`validate_readonly_sql`) for SQL Data Agent (DuckDB)
+3. Execution Budget Controller (`HarnessBudget`: 30s timeout & max 6 steps)
+4. Evidence Citation Anti-Hallucination Validator (`validate_evidence_citations`)
 """
 
 from __future__ import annotations
@@ -30,6 +24,16 @@ FORBIDDEN_CYPHER_PATTERN = re.compile(
 
 ALLOWED_CYPHER_START = re.compile(
     r"^\s*(MATCH|OPTIONAL\s+MATCH|WITH|UNWIND|RETURN|CALL\s+gds\.[a-zA-Z0-9_]+\.stream)\b",
+    re.IGNORECASE,
+)
+
+FORBIDDEN_SQL_PATTERN = re.compile(
+    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|REPLACE|MERGE|COPY|EXPORT|IMPORT|ATTACH|DETACH|PRAGMA|GRANT|REVOKE|CALL|INSTALL|LOAD)\b",
+    re.IGNORECASE,
+)
+
+ALLOWED_SQL_START = re.compile(
+    r"^\s*(SELECT|WITH)\b",
     re.IGNORECASE,
 )
 
@@ -72,10 +76,7 @@ class HarnessBudget:
 
 
 def validate_readonly_cypher(cypher: str) -> dict[str, Any]:
-    """
-    Validate a Cypher query against the strict read-only whitelist.
-    Returns {allowed: bool, matched_forbidden: list[str], reason: str}.
-    """
+    """Validate a Cypher query against the strict read-only whitelist."""
     q = (cypher or "").strip()
     if not q:
         return {
@@ -118,15 +119,56 @@ def validate_readonly_cypher(cypher: str) -> dict[str, Any]:
     }
 
 
+def validate_readonly_sql(sql: str) -> dict[str, Any]:
+    """Validate a DuckDB/SQL query against the strict read-only SELECT/WITH whitelist."""
+    q = (sql or "").strip()
+    if not q:
+        return {
+            "guard": "sql_readonly_guard",
+            "allowed": False,
+            "matched_forbidden": ["EMPTY_QUERY"],
+            "reason": "Empty SQL query is rejected.",
+        }
+
+    # Block stacked multi-statements
+    if ";" in q.rstrip(";"):
+        return {
+            "guard": "sql_readonly_guard",
+            "allowed": False,
+            "matched_forbidden": ["MULTI_STATEMENT"],
+            "reason": "Multi-statement SQL injection attempt blocked.",
+        }
+
+    forbidden_hits = [m.group(0).upper() for m in FORBIDDEN_SQL_PATTERN.finditer(q)]
+    if forbidden_hits:
+        return {
+            "guard": "sql_readonly_guard",
+            "allowed": False,
+            "matched_forbidden": sorted(set(forbidden_hits)),
+            "reason": f"Blocked write/DDL SQL keyword(s): {', '.join(sorted(set(forbidden_hits)))}",
+        }
+
+    if not ALLOWED_SQL_START.match(q):
+        return {
+            "guard": "sql_readonly_guard",
+            "allowed": False,
+            "matched_forbidden": ["NON_SELECT_PREFIX"],
+            "reason": "Only read-only SELECT or WITH CTE queries are allowed.",
+        }
+
+    return {
+        "guard": "sql_readonly_guard",
+        "allowed": True,
+        "matched_forbidden": [],
+        "reason": "Passed read-only SQL whitelist check.",
+    }
+
+
 def validate_evidence_citations(
     report: dict[str, Any],
     graph_context: dict[str, Any],
 ) -> dict[str, Any]:
-    """
-    Anti-hallucination validator:
-    Extracts every TX_* / entity ID (`CARD_*`, `DEVICE_*`, `EMAIL_*`, `ADDR_*`)
-    referenced inside `report` and verifies each exists in `graph_context`.
-    """
+    """Verify every TX_* / entity ID referenced in `report` exists in `graph_context`."""
     allowed_ids: set[str] = set()
     tx_id = graph_context.get("transaction_id")
     if tx_id is not None:
@@ -140,7 +182,6 @@ def validate_evidence_citations(
     for eid in graph_context.get("allowed_entity_ids", []):
         allowed_ids.add(str(eid).strip())
 
-    # Scan evidence_chain, summary, action, and rule drafts for cited IDs
     scan_blob = " ".join(
         [
             str(report.get("summary", "")),
