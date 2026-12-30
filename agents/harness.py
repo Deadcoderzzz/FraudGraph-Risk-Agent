@@ -28,7 +28,11 @@ ALLOWED_CYPHER_START = re.compile(
 )
 
 FORBIDDEN_SQL_PATTERN = re.compile(
-    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|REPLACE|MERGE|COPY|EXPORT|IMPORT|ATTACH|DETACH|PRAGMA|GRANT|REVOKE|CALL|INSTALL|LOAD)\b",
+    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|TRUNCATE|CREATE|REPLACE|MERGE|COPY|EXPORT|IMPORT|"
+    r"ATTACH|DETACH|PRAGMA|GRANT|REVOKE|CALL|INSTALL|LOAD|"
+    r"READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_JSON_AUTO|READ_NDJSON|READ_NDJSON_AUTO|"
+    r"READ_TEXT|READ_BLOB|GLOB|PARQUET_SCAN|CSV_SCAN|SQLITE_SCAN|POSTGRES_SCAN|ST_READ|"
+    r"DUCKDB_SECRETS|DUCKDB_SETTINGS|GETENV)\b",
     re.IGNORECASE,
 )
 
@@ -37,9 +41,24 @@ ALLOWED_SQL_START = re.compile(
     re.IGNORECASE,
 )
 
+DEFAULT_ENTITY_PREFIXES = ["CARD", "DEVICE", "DEV", "EMAIL", "ADDR"]
+
 ENTITY_ID_PATTERN = re.compile(
-    r"\b(?:TX_\d+|CARD_[A-Z0-9_]+|DEVICE_[A-Z0-9_]+|DEV_[A-Z0-9_]+|EMAIL_[A-Za-z0-9._-]+|ADDR_[A-Z0-9_]+)\b"
+    r"\b(?:TX_[A-Za-z0-9_-]+|CARD_[A-Z0-9_]+|DEVICE_[A-Z0-9_]+|DEV_[A-Z0-9_]+|EMAIL_[A-Za-z0-9._-]+|ADDR_[A-Z0-9_]+)\b"
 )
+
+
+def build_entity_id_pattern(extra_prefixes: list[str] | None = None) -> re.Pattern[str]:
+    """Build anti-hallucination regex matching TX_* plus default & custom entity prefixes (preserving underscores)."""
+    prefixes = list(DEFAULT_ENTITY_PREFIXES)
+    for p in extra_prefixes or []:
+        clean = re.sub(r"[^A-Za-z0-9_]", "", str(p)).strip("_").upper()
+        if clean and clean not in prefixes:
+            prefixes.append(clean)
+    # Longest prefixes first so composite names like P_EMAILDOMAIN / MERCHANT_ID match ahead of shorter tokens
+    prefixes.sort(key=len, reverse=True)
+    ent_parts = [f"{re.escape(p)}_[A-Za-z0-9._-]+" for p in prefixes]
+    return re.compile(r"\b(?:TX_[A-Za-z0-9_-]+|" + "|".join(ent_parts) + r")\b")
 
 
 @dataclass
@@ -167,6 +186,7 @@ def validate_readonly_sql(sql: str) -> dict[str, Any]:
 def validate_evidence_citations(
     report: dict[str, Any],
     graph_context: dict[str, Any],
+    extra_prefixes: list[str] | None = None,
 ) -> dict[str, Any]:
     """Verify every TX_* / entity ID referenced in `report` exists in `graph_context`."""
     allowed_ids: set[str] = set()
@@ -191,7 +211,8 @@ def validate_evidence_citations(
             str(report.get("yaml_rule_draft", "")),
         ]
     )
-    cited_ids = sorted(set(ENTITY_ID_PATTERN.findall(scan_blob)))
+    pattern = build_entity_id_pattern(extra_prefixes)
+    cited_ids = sorted(set(pattern.findall(scan_blob)))
     hallucinated_ids = [cid for cid in cited_ids if cid not in allowed_ids]
 
     passed = len(hallucinated_ids) == 0

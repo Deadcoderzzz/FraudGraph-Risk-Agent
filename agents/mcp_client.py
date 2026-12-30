@@ -67,8 +67,9 @@ class Neo4jMCPCypherClient:
     def prepare_safe_trace_cypher(self, entity_id: str, hops: int = 2) -> tuple[str, dict[str, Any]]:
         """Generate a bounded 2-3 hop read-only Cypher query and validate via Harness."""
         safe_hops = max(1, min(int(hops), 3))
+        safe_entity = str(entity_id).replace("'", "").replace('"', "").strip()
         cypher = (
-            f"MATCH p=(e {{id: '{entity_id}'}})-[*1..{safe_hops}]-(n) "
+            f"MATCH p=(e {{id: '{safe_entity}'}})-[*1..{safe_hops}]-(n) "
             f"RETURN e.id AS source_id, labels(n) AS neighbor_labels, n.id AS neighbor_id, "
             f"length(p) AS hop_distance LIMIT 50"
         )
