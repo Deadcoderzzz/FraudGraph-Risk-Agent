@@ -1,13 +1,14 @@
-# FraudGraph-Risk-Agent Core Dependencies (Python 3.11+, Linux / Google Colab)
+# FraudGraph-Risk-Agent v2.0 Core Dependencies (Python 3.11+, Linux / Google Colab)
 # NOTE:
 # - Strictly DO NOT install deprecated `langchain-mcp-adapters` (use `langchain[mcp]`).
-# - Strictly DO NOT install `scorecardpy` (use `optbinning>=1.1.0` and `toad`).
-# - Vector store uses `pymilvus` with built-in Milvus Lite (no Docker required on Linux/Colab).
+# - Strictly DO NOT install `scorecardpy` (use `optbinning>=1.1.0`).
+# - v2.0 Slimming: Replaced redundant double-RAG (`lightrag-hku`) with unified WikiRAG + Milvus Lite + DuckDB SQL.
 
-# Data & Tabular Modeling
+# Data, SQL Engine & Tabular Modeling
 pandas>=2.1.0
 numpy>=1.26.0
 pyarrow>=15.0.0
+duckdb>=1.0.0
 scikit-learn>=1.4.0
 xgboost>=2.0.0
 lightgbm>=4.3.0
@@ -19,11 +20,10 @@ networkx>=3.2.0
 python-igraph>=0.11.0
 neo4j>=5.20.0
 
-# Multi-Agent, RAG & Vector Store
+# Multi-Agent Team & Local Vector Store (Zero Docker)
 langgraph>=0.2.0
 langchain-openai>=0.2.0
 langchain[mcp]
-lightrag-hku
 pymilvus>=2.4.0
 milvus-lite>=2.4.0
 
