@@ -2,7 +2,7 @@
 
 # 🕸️ FraudGraph-Risk-Agent
 
-### 电商 & 互联网安全风控标准化 4-Agent 实时交互工作台与取证闭环平台
+### 风控标准化 4-Agent 实时交互工作台与取证闭环平台
 
 *Interactive 4-Agent RiskOps Studio (DuckDB SQL+WikiRAG · 5-Method Binning TGI/IV/WOE & Excel · Multi-Model SOP & Threshold ROI · 2-3 Hop Graph Forensics, Critic & HITL Writeback) — End-to-End Zero Data Leakage*
 
