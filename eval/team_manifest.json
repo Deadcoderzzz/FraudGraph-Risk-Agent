@@ -1,0 +1,203 @@
+{
+  "generated_at_utc": "2026-12-30T11:16:54.340666+00:00",
+  "architecture_version": "v2.0_modular_agent_team",
+  "presets": [
+    {
+      "preset_id": "data_wiki",
+      "title": "智能取数与口径沉淀",
+      "subtitle": "SQL Data Agent + WikiRAG",
+      "description": "自然语言生成只读 DuckDB SQL 切片分析 OOT 欺诈敞口，并自动把验证过的指标口径编译进 WikiRAG。",
+      "enabled": [
+        "A1_SQL_WikiRAG"
+      ],
+      "artifacts_out": [
+        "knowledge_base/wiki/metrics/*.md",
+        "eval/sql_wiki_samples.json"
+      ]
+    },
+    {
+      "preset_id": "auto_modeling",
+      "title": "自动化风控建模 SOP",
+      "subtitle": "Data + OptBinning/Graph + LightGBM Gate",
+      "description": "走 RD-Agent 闭环：防泄露时间校验 → OptBinning/异构图特征 → LightGBM/XGBoost 消融与 OOT 门禁验收。",
+      "enabled": [
+        "A1_SQL_WikiRAG",
+        "A2_Feature_Binning_Graph",
+        "A3_AutoModeling_SOP"
+      ],
+      "artifacts_out": [
+        "models/lgb_graph.txt",
+        "eval/ablation_results.json",
+        "eval/business_impact.json"
+      ]
+    },
+    {
+      "preset_id": "risk_investigation",
+      "title": "高危案件研判与策略闭环",
+      "subtitle": "Parallel Investigators + Critic + HITL",
+      "description": "接住 15ms 线上灰黑告警 → 3 路并行溯源 → Critic 反方质询防误杀 → 规则草案与人工确认 2 跳回写。",
+      "enabled": [
+        "A4_Parallel_Investigate_Critic",
+        "A5_Policy_HITL_Writeback"
+      ],
+      "artifacts_out": [
+        "eval/case_reports.json",
+        "eval/eval_metrics.json",
+        "eval/sample_report.json"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "A1_SQL_WikiRAG",
+      "flag": "enable_data_sql",
+      "name": "A1 · SQL Data & WikiRAG Agent",
+      "inspired_by": "WrenAI + Vanna",
+      "tools": [
+        "DuckDB Read-Only Parquet",
+        "SQL Whitelist Guard",
+        "WikiRAG Compiler"
+      ],
+      "artifact_out": "eval/sql_wiki_samples.json + wiki/metrics/*.md"
+    },
+    {
+      "id": "A2_Feature_Binning_Graph",
+      "flag": "enable_binning_graph",
+      "name": "A2 · Feature & Binning Graph SOP",
+      "inspired_by": "MetaGPT SOP",
+      "tools": [
+        "Temporal Leak Guard",
+        "OptBinning Counterfactuals",
+        "igraph/NetworkX Louvain"
+      ],
+      "artifact_out": "binning_process.pkl + graph_features.parquet"
+    },
+    {
+      "id": "A3_AutoModeling_SOP",
+      "flag": "enable_model_sop",
+      "name": "A3 · Auto-Modeling SOP Agent",
+      "inspired_by": "Microsoft RD-Agent",
+      "tools": [
+        "LightGBM/XGBoost Hist",
+        "OOT Gate Verifier",
+        "10-Bin PSI & USD ROI"
+      ],
+      "artifact_out": "lgb_graph.txt + ablation_results.json + business_impact.json"
+    },
+    {
+      "id": "A4_Parallel_Investigate_Critic",
+      "flag": "enable_investigate",
+      "name": "A4 · Parallel Investigation + Critic",
+      "inspired_by": "Unit21 + Anthropic Evaluator-Optimizer",
+      "tools": [
+        "3-Way Fan-Out",
+        "Critic FP Challenger",
+        "Harness Anti-Hallucination"
+      ],
+      "artifact_out": "eval/case_reports.json + eval/eval_metrics.json"
+    },
+    {
+      "id": "A5_Policy_HITL_Writeback",
+      "flag": "enable_policy_loop",
+      "name": "A5 · Policy & HITL Writeback",
+      "inspired_by": "Stripe Radar Closed-Loop",
+      "tools": [
+        "YAML/DSL Rule Drafter",
+        "SHA-256 Audit Signer",
+        "2-Hop Risk Propagation"
+      ],
+      "artifact_out": "eval/sample_report.json + /feedback writeback"
+    }
+  ],
+  "last_run_config": {
+    "enable_data_sql": true,
+    "enable_binning_graph": true,
+    "enable_model_sop": true,
+    "enable_investigate": true,
+    "enable_policy_loop": true,
+    "include_woe_for_gbdt": false,
+    "use_llm": false
+  },
+  "last_run_active_agents": [
+    "A1_SQL_WikiRAG",
+    "A2_Feature_Binning_Graph",
+    "A3_AutoModeling_SOP",
+    "A4_Parallel_Investigate_Critic",
+    "A5_Policy_HITL_Writeback"
+  ],
+  "last_run_outputs": {
+    "A1_SQL_WikiRAG": {
+      "status": "PASS",
+      "queries_executed": 4,
+      "sql_block_rate": 1.0,
+      "wiki_pages_compiled": 4
+    },
+    "A2_Feature_Binning_Graph": {
+      "agent": "A2_FeatureBinningSOPAgent",
+      "status": "PASS",
+      "temporal_anti_leakage_verified": true,
+      "include_woe_for_gbdt": false,
+      "decoupled_counterfactual_artifact": "binning_process.pkl",
+      "graph_features_artifact": "graph_features.parquet",
+      "sample_subgraph_summary": {
+        "community_id": 0,
+        "node_count": 14,
+        "edge_count": 28,
+        "historical_fraud_rate": 0.112372
+      },
+      "latency_ms": 6.74
+    },
+    "A3_AutoModeling_SOP": {
+      "agent": "A3_AutoModelingSOPAgent",
+      "generated_at_utc": "2026-12-30T11:16:54.337914+00:00",
+      "champion_model": "lightgbm_exp3_plus_graph",
+      "status": "PASS",
+      "gates": [
+        {
+          "gate": "OOT ROC-AUC >= 0.90",
+          "observed": 0.912062,
+          "passed": true
+        },
+        {
+          "gate": "OOT Recall@FPR<=2% >= 0.54",
+          "observed": 0.56698,
+          "passed": true
+        },
+        {
+          "gate": "Train->OOT 10-Bin PSI < 0.25",
+          "observed": 0.004484,
+          "passed": true
+        },
+        {
+          "gate": "Graph Feature Recall@2% Lift > +0.5pp",
+          "observed": 0.02011,
+          "passed": true
+        }
+      ],
+      "business_impact_snapshot": {
+        "max_fpr_target": 0.02,
+        "operating_threshold": 0.09906,
+        "actual_fpr": 0.01994,
+        "recall": 0.56698,
+        "fraud_tx_blocked": 1748,
+        "normal_tx_blocked": 1705,
+        "fraud_amt_saved_usd": 194272.88,
+        "fraud_amt_capture_rate": 0.41369,
+        "normal_gmv_blocked_usd": 218278.0
+      },
+      "next_rd_hypothesis": "All production gates passed. Recommend decoupling 52 redundant WOE columns from GBDT feature input in next cycle (retain OptBinning strictly for counterfactual explanation) to cut online feature latency.",
+      "latency_ms": 3.59
+    },
+    "A4_Parallel_Investigate_Critic": {
+      "status": "PASS",
+      "sample_count": 24,
+      "decision_consistency_rate": 1.0,
+      "evidence_citation_compliance_rate": 1.0
+    },
+    "A5_Policy_HITL_Writeback": {
+      "status": "READY",
+      "hitl_gate": "ENABLED_FOR_BLOCK_AND_RULES",
+      "writeback_endpoint": "POST /feedback (2-hop propagation)"
+    }
+  }
+}

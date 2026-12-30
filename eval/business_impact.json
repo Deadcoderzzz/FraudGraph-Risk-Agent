@@ -1,0 +1,36 @@
+{
+  "generated_at_utc": "2026-12-30T11:16:34.376666+00:00",
+  "split": "oot",
+  "oot_total_tx_count": 88581,
+  "oot_total_gmv_usd": 12148754.16,
+  "oot_total_fraud_usd": 469608.52,
+  "oot_avg_fraud_ticket_usd": 152.32,
+  "oot_avg_normal_ticket_usd": 136.6,
+  "lgb_train_oot_psi_fixed": 0.004484,
+  "xgb_train_oot_psi_fixed": 0.006177,
+  "lgb_graph_at_fpr_2pct": {
+    "max_fpr_target": 0.02,
+    "operating_threshold": 0.09906,
+    "actual_fpr": 0.01994,
+    "recall": 0.56698,
+    "fraud_tx_blocked": 1748,
+    "normal_tx_blocked": 1705,
+    "fraud_amt_saved_usd": 194272.88,
+    "fraud_amt_capture_rate": 0.41369,
+    "normal_gmv_blocked_usd": 218278.0
+  },
+  "xgb_graph_at_fpr_2pct": {
+    "max_fpr_target": 0.02,
+    "operating_threshold": 0.11606,
+    "actual_fpr": 0.01997,
+    "recall": 0.54655,
+    "fraud_tx_blocked": 1685,
+    "normal_tx_blocked": 1707,
+    "fraud_amt_saved_usd": 180990.54,
+    "fraud_amt_capture_rate": 0.38541,
+    "normal_gmv_blocked_usd": 215837.94
+  },
+  "analyst_ttr_baseline_sec": 900.0,
+  "agent_avg_latency_ms": 4108.13,
+  "estimated_ttr_speedup_x": 219.1
+}

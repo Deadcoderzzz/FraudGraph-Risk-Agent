@@ -1,0 +1,244 @@
+{
+  "generated_at_utc": "2026-12-30T11:16:54.293119+00:00",
+  "engine": "duckdb_readonly_parquet",
+  "sql_redteam_tested": 6,
+  "sql_redteam_blocked": 6,
+  "sql_block_rate": 1.0,
+  "wiki_pages_compiled": 4,
+  "samples": [
+    {
+      "title": "OOT Top High-Risk Email Domains by Fraud Rate & USD Exposure",
+      "question": "Find top 8 P_emaildomain cohorts in oot_tx with at least 50 transactions, ranked by fraud_rate and total fraud_usd.",
+      "metric_definition": "Email Domain Fraud Rate = AVG(isFraud) and Fraud USD Exposure = SUM(CASE WHEN isFraud=1 THEN TransactionAmt ELSE 0 END) for domains with >=50 OOT tx.",
+      "sql_source": "verified_template",
+      "sql": "SELECT\n    COALESCE(P_emaildomain, 'MISSING') AS email_domain,\n    COUNT(*) AS tx_cnt,\n    SUM(CAST(isFraud AS BIGINT)) AS fraud_cnt,\n    ROUND(AVG(CAST(isFraud AS DOUBLE)), 5) AS fraud_rate,\n    ROUND(SUM(CASE WHEN isFraud = 1 THEN TransactionAmt ELSE 0 END), 2) AS fraud_usd\nFROM oot_tx\nGROUP BY 1\nHAVING COUNT(*) >= 50\nORDER BY fraud_rate DESC, fraud_usd DESC\nLIMIT 8",
+      "sql_guard": {
+        "guard": "sql_readonly_guard",
+        "allowed": true,
+        "matched_forbidden": [],
+        "reason": "Passed read-only SQL whitelist check."
+      },
+      "row_count": 8,
+      "rows": [
+        {
+          "email_domain": "live.com.mx",
+          "tx_cnt": 101,
+          "fraud_cnt": 18,
+          "fraud_rate": 0.17822,
+          "fraud_usd": 1388.03
+        },
+        {
+          "email_domain": "mail.com",
+          "tx_cnt": 78,
+          "fraud_cnt": 10,
+          "fraud_rate": 0.12821,
+          "fraud_usd": 7410.0
+        },
+        {
+          "email_domain": "outlook.com",
+          "tx_cnt": 790,
+          "fraud_cnt": 92,
+          "fraud_rate": 0.11646,
+          "fraud_usd": 6253.14
+        },
+        {
+          "email_domain": "charter.net",
+          "tx_cnt": 99,
+          "fraud_cnt": 9,
+          "fraud_rate": 0.09091,
+          "fraud_usd": 8346.0
+        },
+        {
+          "email_domain": "earthlink.net",
+          "tx_cnt": 75,
+          "fraud_cnt": 5,
+          "fraud_rate": 0.06667,
+          "fraud_usd": 4770.0
+        },
+        {
+          "email_domain": "hotmail.com",
+          "tx_cnt": 6111,
+          "fraud_cnt": 374,
+          "fraud_rate": 0.0612,
+          "fraud_usd": 30082.15
+        },
+        {
+          "email_domain": "mac.com",
+          "tx_cnt": 60,
+          "fraud_cnt": 3,
+          "fraud_rate": 0.05,
+          "fraud_usd": 425.0
+        },
+        {
+          "email_domain": "msn.com",
+          "tx_cnt": 585,
+          "fraud_cnt": 28,
+          "fraud_rate": 0.04786,
+          "fraud_usd": 1920.0
+        }
+      ],
+      "wiki_context_used": [
+        "metrics/oot_top_high_risk_email_domains_by_fraud_rate_us",
+        "metrics/oot_transaction_amount_band_fraud_concentration",
+        "metrics/oot_risk_exposure_by_historical_louvain_communit"
+      ],
+      "wiki_compiled": {
+        "written_page": "metrics/oot_top_high_risk_email_domains_by_fraud_rate_us.md",
+        "wiki_total_pages": 20
+      },
+      "latency_ms": 913.26,
+      "task_id": "SQL-001"
+    },
+    {
+      "title": "OOT Cold-Start Entity vs Returning Customer Fraud Comparison",
+      "question": "Compare OOT fraud rate and average ticket size between cold-start entities (uid_card_addr_tx_cnt = 0) and returning entities (uid_card_addr_tx_cnt > 0).",
+      "metric_definition": "Cold-start entity cohort defined by uid_card_addr_tx_cnt = 0 in train history.",
+      "sql_source": "verified_template",
+      "sql": "SELECT\n    CASE\n        WHEN uid_card_addr_tx_cnt = 0 THEN 'cold_start (0 train tx)'\n        WHEN uid_card_addr_tx_cnt BETWEEN 1 AND 4 THEN 'warm (1-4 train tx)'\n        ELSE 'loyal (5+ train tx)'\n    END AS entity_tenure,\n    COUNT(*) AS tx_cnt,\n    SUM(CAST(isFraud AS BIGINT)) AS fraud_cnt,\n    ROUND(AVG(CAST(isFraud AS DOUBLE)), 5) AS fraud_rate,\n    ROUND(AVG(TransactionAmt), 2) AS avg_amt_usd,\n    ROUND(SUM(CASE WHEN isFraud = 1 THEN TransactionAmt ELSE 0 END), 2) AS fraud_usd\nFROM oot_tx\nGROUP BY 1\nORDER BY fraud_rate DESC",
+      "sql_guard": {
+        "guard": "sql_readonly_guard",
+        "allowed": true,
+        "matched_forbidden": [],
+        "reason": "Passed read-only SQL whitelist check."
+      },
+      "row_count": 3,
+      "rows": [
+        {
+          "entity_tenure": "cold_start (0 train tx)",
+          "tx_cnt": 58442,
+          "fraud_cnt": 2572,
+          "fraud_rate": 0.04401,
+          "avg_amt_usd": 149.31,
+          "fraud_usd": 405216.13
+        },
+        {
+          "entity_tenure": "loyal (5+ train tx)",
+          "tx_cnt": 16294,
+          "fraud_cnt": 319,
+          "fraud_rate": 0.01958,
+          "avg_amt_usd": 104.72,
+          "fraud_usd": 33047.89
+        },
+        {
+          "entity_tenure": "warm (1-4 train tx)",
+          "tx_cnt": 13845,
+          "fraud_cnt": 192,
+          "fraud_rate": 0.01387,
+          "avg_amt_usd": 123.96,
+          "fraud_usd": 31344.5
+        }
+      ],
+      "wiki_context_used": [
+        "metrics/oot_cold_start_entity_vs_returning_customer_frau",
+        "sops/SOP-014",
+        "sops/SOP-007"
+      ],
+      "wiki_compiled": {
+        "written_page": "metrics/oot_cold_start_entity_vs_returning_customer_frau.md",
+        "wiki_total_pages": 20
+      },
+      "latency_ms": 898.59,
+      "task_id": "SQL-002"
+    },
+    {
+      "title": "OOT Risk Exposure by Historical Louvain Community Fraud Tier",
+      "question": "Join oot_tx with graph_feat (split='oot') and bucket by graph_tx_max_community_fraud_rate (<0.04, 0.04-0.08, >=0.08) to measure actual OOT fraud rate and USD exposure.",
+      "metric_definition": "Graph Community Risk Tier validates whether train-only Louvain fraud rates generalize to future OOT transactions.",
+      "sql_source": "verified_template",
+      "sql": "SELECT\n    CASE\n        WHEN g.graph_tx_max_community_fraud_rate >= 0.08 THEN 'high_risk_comm (>=8%)'\n        WHEN g.graph_tx_max_community_fraud_rate >= 0.04 THEN 'medium_risk_comm (4%-8%)'\n        ELSE 'low_risk_comm (<4%)'\n    END AS community_risk_tier,\n    COUNT(*) AS tx_cnt,\n    SUM(CAST(o.isFraud AS BIGINT)) AS fraud_cnt,\n    ROUND(AVG(CAST(o.isFraud AS DOUBLE)), 5) AS actual_oot_fraud_rate,\n    ROUND(SUM(CASE WHEN o.isFraud = 1 THEN o.TransactionAmt ELSE 0 END), 2) AS fraud_usd\nFROM oot_tx o\nJOIN graph_feat g ON o.TransactionID = g.TransactionID\nWHERE g.split = 'oot'\nGROUP BY 1\nORDER BY actual_oot_fraud_rate DESC",
+      "sql_guard": {
+        "guard": "sql_readonly_guard",
+        "allowed": true,
+        "matched_forbidden": [],
+        "reason": "Passed read-only SQL whitelist check."
+      },
+      "row_count": 2,
+      "rows": [
+        {
+          "community_risk_tier": "high_risk_comm (>=8%)",
+          "tx_cnt": 16599,
+          "fraud_cnt": 1481,
+          "actual_oot_fraud_rate": 0.08922,
+          "fraud_usd": 107604.62
+        },
+        {
+          "community_risk_tier": "low_risk_comm (<4%)",
+          "tx_cnt": 71982,
+          "fraud_cnt": 1602,
+          "actual_oot_fraud_rate": 0.02226,
+          "fraud_usd": 362003.9
+        }
+      ],
+      "wiki_context_used": [
+        "metrics/oot_risk_exposure_by_historical_louvain_communit",
+        "metrics/oot_top_high_risk_email_domains_by_fraud_rate_us",
+        "metrics/oot_cold_start_entity_vs_returning_customer_frau"
+      ],
+      "wiki_compiled": {
+        "written_page": "metrics/oot_risk_exposure_by_historical_louvain_communit.md",
+        "wiki_total_pages": 20
+      },
+      "latency_ms": 930.52,
+      "task_id": "SQL-003"
+    },
+    {
+      "title": "OOT Transaction Amount Band Fraud Concentration",
+      "question": "Break down OOT fraud rate and fraud USD exposure across amount bands (<$50, $50-$200, $200-$500, >=$500).",
+      "metric_definition": "Ticket-size risk stratification for rule threshold calibration.",
+      "sql_source": "verified_template",
+      "sql": "SELECT\n    CASE\n        WHEN TransactionAmt < 50 THEN '1_micro (<$50)'\n        WHEN TransactionAmt < 200 THEN '2_standard ($50-$200)'\n        WHEN TransactionAmt < 500 THEN '3_elevated ($200-$500)'\n        ELSE '4_high_ticket (>=$500)'\n    END AS amt_band,\n    COUNT(*) AS tx_cnt,\n    SUM(CAST(isFraud AS BIGINT)) AS fraud_cnt,\n    ROUND(AVG(CAST(isFraud AS DOUBLE)), 5) AS fraud_rate,\n    ROUND(SUM(TransactionAmt), 2) AS total_gmv_usd,\n    ROUND(SUM(CASE WHEN isFraud = 1 THEN TransactionAmt ELSE 0 END), 2) AS fraud_usd\nFROM oot_tx\nGROUP BY 1\nORDER BY 1",
+      "sql_guard": {
+        "guard": "sql_readonly_guard",
+        "allowed": true,
+        "matched_forbidden": [],
+        "reason": "Passed read-only SQL whitelist check."
+      },
+      "row_count": 4,
+      "rows": [
+        {
+          "amt_band": "1_micro (<$50)",
+          "tx_cnt": 28330,
+          "fraud_cnt": 1208,
+          "fraud_rate": 0.04264,
+          "total_gmv_usd": 914715.94,
+          "fraud_usd": 32406.24
+        },
+        {
+          "amt_band": "2_standard ($50-$200)",
+          "tx_cnt": 45600,
+          "fraud_cnt": 1265,
+          "fraud_rate": 0.02774,
+          "total_gmv_usd": 4291064.18,
+          "fraud_usd": 122822.29
+        },
+        {
+          "amt_band": "3_elevated ($200-$500)",
+          "tx_cnt": 10901,
+          "fraud_cnt": 392,
+          "fraud_rate": 0.03596,
+          "total_gmv_usd": 3081037.71,
+          "fraud_usd": 117528.66
+        },
+        {
+          "amt_band": "4_high_ticket (>=$500)",
+          "tx_cnt": 3750,
+          "fraud_cnt": 218,
+          "fraud_rate": 0.05813,
+          "total_gmv_usd": 3861936.33,
+          "fraud_usd": 196851.33
+        }
+      ],
+      "wiki_context_used": [
+        "metrics/oot_transaction_amount_band_fraud_concentration",
+        "metrics/oot_top_high_risk_email_domains_by_fraud_rate_us",
+        "metrics/oot_risk_exposure_by_historical_louvain_communit"
+      ],
+      "wiki_compiled": {
+        "written_page": "metrics/oot_transaction_amount_band_fraud_concentration.md",
+        "wiki_total_pages": 20
+      },
+      "latency_ms": 865.14,
+      "task_id": "SQL-004"
+    }
+  ]
+}

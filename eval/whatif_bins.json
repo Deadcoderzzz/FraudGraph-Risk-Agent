@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T03:30:41.573284+00:00",
+  "generated_at_utc": "2026-12-30T11:16:39.254054+00:00",
   "note": "Real OptBinning WOE bins + LogisticRegression log-odds marginal weights fitted on train_woe for browser What-If approximation.",
   "intercept": -3.112062,
   "features": {

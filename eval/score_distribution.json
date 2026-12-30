@@ -1,9 +1,11 @@
 {
-  "generated_at_utc": "2026-12-23T18:36:05.405291+00:00",
+  "generated_at_utc": "2026-12-30T11:16:34.341650+00:00",
   "split": "oot",
   "total_samples": 88581,
   "total_frauds": 3083,
   "total_normals": 85498,
+  "total_gmv_usd": 12148754.16,
+  "total_fraud_usd": 469608.52,
   "n_bins": 50,
   "models": {
     "xgb_graph": [
@@ -13,7 +15,9 @@
         "score_max": 0.02,
         "normal_count": 73687,
         "fraud_count": 581,
-        "total_count": 74268
+        "total_count": 74268,
+        "fraud_amt_sum": 111121.63,
+        "normal_amt_sum": 9848781.16
       },
       {
         "bin_index": 1,
@@ -21,7 +25,9 @@
         "score_max": 0.04,
         "normal_count": 6008,
         "fraud_count": 344,
-        "total_count": 6352
+        "total_count": 6352,
+        "fraud_amt_sum": 89475.5,
+        "normal_amt_sum": 955304.95
       },
       {
         "bin_index": 2,
@@ -29,7 +35,9 @@
         "score_max": 0.06,
         "normal_count": 2059,
         "fraud_count": 189,
-        "total_count": 2248
+        "total_count": 2248,
+        "fraud_amt_sum": 41853.78,
+        "normal_amt_sum": 334377.9
       },
       {
         "bin_index": 3,
@@ -37,7 +45,9 @@
         "score_max": 0.08,
         "normal_count": 1023,
         "fraud_count": 117,
-        "total_count": 1140
+        "total_count": 1140,
+        "fraud_amt_sum": 20363.31,
+        "normal_amt_sum": 165345.04
       },
       {
         "bin_index": 4,
@@ -45,7 +55,9 @@
         "score_max": 0.1,
         "normal_count": 643,
         "fraud_count": 101,
-        "total_count": 744
+        "total_count": 744,
+        "fraud_amt_sum": 17037.68,
+        "normal_amt_sum": 96208.92
       },
       {
         "bin_index": 5,
@@ -53,7 +65,9 @@
         "score_max": 0.12,
         "normal_count": 440,
         "fraud_count": 79,
-        "total_count": 519
+        "total_count": 519,
+        "fraud_amt_sum": 10662.31,
+        "normal_amt_sum": 72140.31
       },
       {
         "bin_index": 6,
@@ -61,7 +75,9 @@
         "score_max": 0.14,
         "normal_count": 285,
         "fraud_count": 62,
-        "total_count": 347
+        "total_count": 347,
+        "fraud_amt_sum": 8121.36,
+        "normal_amt_sum": 40384.62
       },
       {
         "bin_index": 7,
@@ -69,7 +85,9 @@
         "score_max": 0.16,
         "normal_count": 216,
         "fraud_count": 54,
-        "total_count": 270
+        "total_count": 270,
+        "fraud_amt_sum": 9885.55,
+        "normal_amt_sum": 34107.66
       },
       {
         "bin_index": 8,
@@ -77,7 +95,9 @@
         "score_max": 0.18,
         "normal_count": 145,
         "fraud_count": 50,
-        "total_count": 195
+        "total_count": 195,
+        "fraud_amt_sum": 5122.27,
+        "normal_amt_sum": 22375.93
       },
       {
         "bin_index": 9,
@@ -85,7 +105,9 @@
         "score_max": 0.2,
         "normal_count": 117,
         "fraud_count": 50,
-        "total_count": 167
+        "total_count": 167,
+        "fraud_amt_sum": 9334.69,
+        "normal_amt_sum": 15616.07
       },
       {
         "bin_index": 10,
@@ -93,7 +115,9 @@
         "score_max": 0.22,
         "normal_count": 107,
         "fraud_count": 28,
-        "total_count": 135
+        "total_count": 135,
+        "fraud_amt_sum": 4166.66,
+        "normal_amt_sum": 14269.58
       },
       {
         "bin_index": 11,
@@ -101,7 +125,9 @@
         "score_max": 0.24,
         "normal_count": 65,
         "fraud_count": 48,
-        "total_count": 113
+        "total_count": 113,
+        "fraud_amt_sum": 5702.77,
+        "normal_amt_sum": 10641.47
       },
       {
         "bin_index": 12,
@@ -109,7 +135,9 @@
         "score_max": 0.26,
         "normal_count": 71,
         "fraud_count": 32,
-        "total_count": 103
+        "total_count": 103,
+        "fraud_amt_sum": 3369.56,
+        "normal_amt_sum": 6461.23
       },
       {
         "bin_index": 13,
@@ -117,7 +145,9 @@
         "score_max": 0.28,
         "normal_count": 63,
         "fraud_count": 33,
-        "total_count": 96
+        "total_count": 96,
+        "fraud_amt_sum": 2742.72,
+        "normal_amt_sum": 6776.72
       },
       {
         "bin_index": 14,
@@ -125,7 +155,9 @@
         "score_max": 0.3,
         "normal_count": 61,
         "fraud_count": 28,
-        "total_count": 89
+        "total_count": 89,
+        "fraud_amt_sum": 6325.8,
+        "normal_amt_sum": 4984.47
       },
       {
         "bin_index": 15,
@@ -133,7 +165,9 @@
         "score_max": 0.32,
         "normal_count": 45,
         "fraud_count": 21,
-        "total_count": 66
+        "total_count": 66,
+        "fraud_amt_sum": 2839.82,
+        "normal_amt_sum": 6294.08
       },
       {
         "bin_index": 16,
@@ -141,7 +175,9 @@
         "score_max": 0.34,
         "normal_count": 33,
         "fraud_count": 27,
-        "total_count": 60
+        "total_count": 60,
+        "fraud_amt_sum": 3498.16,
+        "normal_amt_sum": 3253.94
       },
       {
         "bin_index": 17,
@@ -149,7 +185,9 @@
         "score_max": 0.36,
         "normal_count": 41,
         "fraud_count": 23,
-        "total_count": 64
+        "total_count": 64,
+        "fraud_amt_sum": 3715.76,
+        "normal_amt_sum": 5340.15
       },
       {
         "bin_index": 18,
@@ -157,7 +195,9 @@
         "score_max": 0.38,
         "normal_count": 20,
         "fraud_count": 20,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 2267.51,
+        "normal_amt_sum": 2593.91
       },
       {
         "bin_index": 19,
@@ -165,7 +205,9 @@
         "score_max": 0.4,
         "normal_count": 35,
         "fraud_count": 24,
-        "total_count": 59
+        "total_count": 59,
+        "fraud_amt_sum": 2851.95,
+        "normal_amt_sum": 3513.88
       },
       {
         "bin_index": 20,
@@ -173,7 +215,9 @@
         "score_max": 0.42,
         "normal_count": 16,
         "fraud_count": 23,
-        "total_count": 39
+        "total_count": 39,
+        "fraud_amt_sum": 2192.39,
+        "normal_amt_sum": 2206.67
       },
       {
         "bin_index": 21,
@@ -181,7 +225,9 @@
         "score_max": 0.44,
         "normal_count": 18,
         "fraud_count": 18,
-        "total_count": 36
+        "total_count": 36,
+        "fraud_amt_sum": 2473.67,
+        "normal_amt_sum": 1755.25
       },
       {
         "bin_index": 22,
@@ -189,7 +235,9 @@
         "score_max": 0.46,
         "normal_count": 25,
         "fraud_count": 17,
-        "total_count": 42
+        "total_count": 42,
+        "fraud_amt_sum": 4359.82,
+        "normal_amt_sum": 2471.84
       },
       {
         "bin_index": 23,
@@ -197,7 +245,9 @@
         "score_max": 0.48,
         "normal_count": 18,
         "fraud_count": 22,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 5208.17,
+        "normal_amt_sum": 1821.72
       },
       {
         "bin_index": 24,
@@ -205,7 +255,9 @@
         "score_max": 0.5,
         "normal_count": 17,
         "fraud_count": 20,
-        "total_count": 37
+        "total_count": 37,
+        "fraud_amt_sum": 1419.43,
+        "normal_amt_sum": 2385.76
       },
       {
         "bin_index": 25,
@@ -213,7 +265,9 @@
         "score_max": 0.52,
         "normal_count": 18,
         "fraud_count": 22,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 1610.26,
+        "normal_amt_sum": 2041.64
       },
       {
         "bin_index": 26,
@@ -221,7 +275,9 @@
         "score_max": 0.54,
         "normal_count": 12,
         "fraud_count": 16,
-        "total_count": 28
+        "total_count": 28,
+        "fraud_amt_sum": 745.34,
+        "normal_amt_sum": 1114.9
       },
       {
         "bin_index": 27,
@@ -229,7 +285,9 @@
         "score_max": 0.56,
         "normal_count": 9,
         "fraud_count": 19,
-        "total_count": 28
+        "total_count": 28,
+        "fraud_amt_sum": 1503.64,
+        "normal_amt_sum": 948.74
       },
       {
         "bin_index": 28,
@@ -237,7 +295,9 @@
         "score_max": 0.58,
         "normal_count": 15,
         "fraud_count": 16,
-        "total_count": 31
+        "total_count": 31,
+        "fraud_amt_sum": 946.0,
+        "normal_amt_sum": 1488.92
       },
       {
         "bin_index": 29,
@@ -245,7 +305,9 @@
         "score_max": 0.6,
         "normal_count": 15,
         "fraud_count": 20,
-        "total_count": 35
+        "total_count": 35,
+        "fraud_amt_sum": 1939.01,
+        "normal_amt_sum": 1395.11
       },
       {
         "bin_index": 30,
@@ -253,7 +315,9 @@
         "score_max": 0.62,
         "normal_count": 11,
         "fraud_count": 27,
-        "total_count": 38
+        "total_count": 38,
+        "fraud_amt_sum": 1662.95,
+        "normal_amt_sum": 1564.87
       },
       {
         "bin_index": 31,
@@ -261,7 +325,9 @@
         "score_max": 0.64,
         "normal_count": 9,
         "fraud_count": 19,
-        "total_count": 28
+        "total_count": 28,
+        "fraud_amt_sum": 923.85,
+        "normal_amt_sum": 739.91
       },
       {
         "bin_index": 32,
@@ -269,7 +335,9 @@
         "score_max": 0.66,
         "normal_count": 12,
         "fraud_count": 26,
-        "total_count": 38
+        "total_count": 38,
+        "fraud_amt_sum": 1372.23,
+        "normal_amt_sum": 808.98
       },
       {
         "bin_index": 33,
@@ -277,7 +345,9 @@
         "score_max": 0.68,
         "normal_count": 10,
         "fraud_count": 12,
-        "total_count": 22
+        "total_count": 22,
+        "fraud_amt_sum": 1165.92,
+        "normal_amt_sum": 1139.19
       },
       {
         "bin_index": 34,
@@ -285,7 +355,9 @@
         "score_max": 0.7,
         "normal_count": 10,
         "fraud_count": 16,
-        "total_count": 26
+        "total_count": 26,
+        "fraud_amt_sum": 1663.7,
+        "normal_amt_sum": 685.86
       },
       {
         "bin_index": 35,
@@ -293,7 +365,9 @@
         "score_max": 0.72,
         "normal_count": 9,
         "fraud_count": 28,
-        "total_count": 37
+        "total_count": 37,
+        "fraud_amt_sum": 2078.34,
+        "normal_amt_sum": 1109.71
       },
       {
         "bin_index": 36,
@@ -301,7 +375,9 @@
         "score_max": 0.74,
         "normal_count": 4,
         "fraud_count": 20,
-        "total_count": 24
+        "total_count": 24,
+        "fraud_amt_sum": 2713.08,
+        "normal_amt_sum": 244.86
       },
       {
         "bin_index": 37,
@@ -309,7 +385,9 @@
         "score_max": 0.76,
         "normal_count": 6,
         "fraud_count": 29,
-        "total_count": 35
+        "total_count": 35,
+        "fraud_amt_sum": 2832.92,
+        "normal_amt_sum": 266.21
       },
       {
         "bin_index": 38,
@@ -317,7 +395,9 @@
         "score_max": 0.78,
         "normal_count": 6,
         "fraud_count": 19,
-        "total_count": 25
+        "total_count": 25,
+        "fraud_amt_sum": 1640.23,
+        "normal_amt_sum": 531.1
       },
       {
         "bin_index": 39,
@@ -325,7 +405,9 @@
         "score_max": 0.8,
         "normal_count": 5,
         "fraud_count": 24,
-        "total_count": 29
+        "total_count": 29,
+        "fraud_amt_sum": 1660.26,
+        "normal_amt_sum": 629.94
       },
       {
         "bin_index": 40,
@@ -333,7 +415,9 @@
         "score_max": 0.82,
         "normal_count": 7,
         "fraud_count": 37,
-        "total_count": 44
+        "total_count": 44,
+        "fraud_amt_sum": 2902.11,
+        "normal_amt_sum": 596.49
       },
       {
         "bin_index": 41,
@@ -341,7 +425,9 @@
         "score_max": 0.84,
         "normal_count": 9,
         "fraud_count": 26,
-        "total_count": 35
+        "total_count": 35,
+        "fraud_amt_sum": 2037.38,
+        "normal_amt_sum": 352.54
       },
       {
         "bin_index": 42,
@@ -349,7 +435,9 @@
         "score_max": 0.86,
         "normal_count": 12,
         "fraud_count": 35,
-        "total_count": 47
+        "total_count": 47,
+        "fraud_amt_sum": 2479.15,
+        "normal_amt_sum": 436.74
       },
       {
         "bin_index": 43,
@@ -357,7 +445,9 @@
         "score_max": 0.88,
         "normal_count": 9,
         "fraud_count": 38,
-        "total_count": 47
+        "total_count": 47,
+        "fraud_amt_sum": 3479.65,
+        "normal_amt_sum": 339.4
       },
       {
         "bin_index": 44,
@@ -365,7 +455,9 @@
         "score_max": 0.9,
         "normal_count": 7,
         "fraud_count": 40,
-        "total_count": 47
+        "total_count": 47,
+        "fraud_amt_sum": 3688.31,
+        "normal_amt_sum": 424.44
       },
       {
         "bin_index": 45,
@@ -373,7 +465,9 @@
         "score_max": 0.92,
         "normal_count": 10,
         "fraud_count": 45,
-        "total_count": 55
+        "total_count": 55,
+        "fraud_amt_sum": 4197.63,
+        "normal_amt_sum": 884.22
       },
       {
         "bin_index": 46,
@@ -381,7 +475,9 @@
         "score_max": 0.94,
         "normal_count": 8,
         "fraud_count": 61,
-        "total_count": 69
+        "total_count": 69,
+        "fraud_amt_sum": 5932.18,
+        "normal_amt_sum": 456.8
       },
       {
         "bin_index": 47,
@@ -389,7 +485,9 @@
         "score_max": 0.96,
         "normal_count": 14,
         "fraud_count": 83,
-        "total_count": 97
+        "total_count": 97,
+        "fraud_amt_sum": 5563.36,
+        "normal_amt_sum": 476.28
       },
       {
         "bin_index": 48,
@@ -397,7 +495,9 @@
         "score_max": 0.98,
         "normal_count": 6,
         "fraud_count": 113,
-        "total_count": 119
+        "total_count": 119,
+        "fraud_amt_sum": 8173.11,
+        "normal_amt_sum": 392.79
       },
       {
         "bin_index": 49,
@@ -405,7 +505,9 @@
         "score_max": 1.0,
         "normal_count": 7,
         "fraud_count": 281,
-        "total_count": 288
+        "total_count": 288,
+        "fraud_amt_sum": 30585.65,
+        "normal_amt_sum": 662.76
       }
     ],
     "lgb_graph": [
@@ -415,7 +517,9 @@
         "score_max": 0.02,
         "normal_count": 76628,
         "fraud_count": 695,
-        "total_count": 77323
+        "total_count": 77323,
+        "fraud_amt_sum": 138018.67,
+        "normal_amt_sum": 10354063.31
       },
       {
         "bin_index": 1,
@@ -423,7 +527,9 @@
         "score_max": 0.04,
         "normal_count": 4433,
         "fraud_count": 269,
-        "total_count": 4702
+        "total_count": 4702,
+        "fraud_amt_sum": 63733.97,
+        "normal_amt_sum": 690532.43
       },
       {
         "bin_index": 2,
@@ -431,7 +537,9 @@
         "score_max": 0.06,
         "normal_count": 1510,
         "fraud_count": 185,
-        "total_count": 1695
+        "total_count": 1695,
+        "fraud_amt_sum": 41323.1,
+        "normal_amt_sum": 231134.48
       },
       {
         "bin_index": 3,
@@ -439,7 +547,9 @@
         "score_max": 0.08,
         "normal_count": 776,
         "fraud_count": 110,
-        "total_count": 886
+        "total_count": 886,
+        "fraud_amt_sum": 17731.53,
+        "normal_amt_sum": 116556.67
       },
       {
         "bin_index": 4,
@@ -447,7 +557,9 @@
         "score_max": 0.1,
         "normal_count": 469,
         "fraud_count": 81,
-        "total_count": 550
+        "total_count": 550,
+        "fraud_amt_sum": 15319.36,
+        "normal_amt_sum": 70786.7
       },
       {
         "bin_index": 5,
@@ -455,7 +567,9 @@
         "score_max": 0.12,
         "normal_count": 311,
         "fraud_count": 60,
-        "total_count": 371
+        "total_count": 371,
+        "fraud_amt_sum": 13163.89,
+        "normal_amt_sum": 50380.81
       },
       {
         "bin_index": 6,
@@ -463,7 +577,9 @@
         "score_max": 0.14,
         "normal_count": 246,
         "fraud_count": 59,
-        "total_count": 305
+        "total_count": 305,
+        "fraud_amt_sum": 8324.76,
+        "normal_amt_sum": 33689.7
       },
       {
         "bin_index": 7,
@@ -471,7 +587,9 @@
         "score_max": 0.16,
         "normal_count": 181,
         "fraud_count": 47,
-        "total_count": 228
+        "total_count": 228,
+        "fraud_amt_sum": 6912.28,
+        "normal_amt_sum": 24909.83
       },
       {
         "bin_index": 8,
@@ -479,7 +597,9 @@
         "score_max": 0.18,
         "normal_count": 129,
         "fraud_count": 42,
-        "total_count": 171
+        "total_count": 171,
+        "fraud_amt_sum": 5855.21,
+        "normal_amt_sum": 21407.2
       },
       {
         "bin_index": 9,
@@ -487,7 +607,9 @@
         "score_max": 0.2,
         "normal_count": 84,
         "fraud_count": 38,
-        "total_count": 122
+        "total_count": 122,
+        "fraud_amt_sum": 8373.53,
+        "normal_amt_sum": 8330.45
       },
       {
         "bin_index": 10,
@@ -495,7 +617,9 @@
         "score_max": 0.22,
         "normal_count": 78,
         "fraud_count": 46,
-        "total_count": 124
+        "total_count": 124,
+        "fraud_amt_sum": 4604.52,
+        "normal_amt_sum": 10332.27
       },
       {
         "bin_index": 11,
@@ -503,7 +627,9 @@
         "score_max": 0.24,
         "normal_count": 56,
         "fraud_count": 37,
-        "total_count": 93
+        "total_count": 93,
+        "fraud_amt_sum": 4525.55,
+        "normal_amt_sum": 6612.07
       },
       {
         "bin_index": 12,
@@ -511,7 +637,9 @@
         "score_max": 0.26,
         "normal_count": 60,
         "fraud_count": 36,
-        "total_count": 96
+        "total_count": 96,
+        "fraud_amt_sum": 6939.85,
+        "normal_amt_sum": 6988.06
       },
       {
         "bin_index": 13,
@@ -519,7 +647,9 @@
         "score_max": 0.28,
         "normal_count": 54,
         "fraud_count": 19,
-        "total_count": 73
+        "total_count": 73,
+        "fraud_amt_sum": 1549.83,
+        "normal_amt_sum": 5516.7
       },
       {
         "bin_index": 14,
@@ -527,7 +657,9 @@
         "score_max": 0.3,
         "normal_count": 36,
         "fraud_count": 24,
-        "total_count": 60
+        "total_count": 60,
+        "fraud_amt_sum": 3175.53,
+        "normal_amt_sum": 3481.55
       },
       {
         "bin_index": 15,
@@ -535,7 +667,9 @@
         "score_max": 0.32,
         "normal_count": 27,
         "fraud_count": 19,
-        "total_count": 46
+        "total_count": 46,
+        "fraud_amt_sum": 3446.31,
+        "normal_amt_sum": 3191.42
       },
       {
         "bin_index": 16,
@@ -543,7 +677,9 @@
         "score_max": 0.34,
         "normal_count": 28,
         "fraud_count": 20,
-        "total_count": 48
+        "total_count": 48,
+        "fraud_amt_sum": 2026.62,
+        "normal_amt_sum": 2654.21
       },
       {
         "bin_index": 17,
@@ -551,7 +687,9 @@
         "score_max": 0.36,
         "normal_count": 22,
         "fraud_count": 25,
-        "total_count": 47
+        "total_count": 47,
+        "fraud_amt_sum": 2368.3,
+        "normal_amt_sum": 2223.58
       },
       {
         "bin_index": 18,
@@ -559,7 +697,9 @@
         "score_max": 0.38,
         "normal_count": 19,
         "fraud_count": 24,
-        "total_count": 43
+        "total_count": 43,
+        "fraud_amt_sum": 4272.84,
+        "normal_amt_sum": 2492.69
       },
       {
         "bin_index": 19,
@@ -567,7 +707,9 @@
         "score_max": 0.4,
         "normal_count": 27,
         "fraud_count": 24,
-        "total_count": 51
+        "total_count": 51,
+        "fraud_amt_sum": 1586.71,
+        "normal_amt_sum": 3497.35
       },
       {
         "bin_index": 20,
@@ -575,7 +717,9 @@
         "score_max": 0.42,
         "normal_count": 24,
         "fraud_count": 15,
-        "total_count": 39
+        "total_count": 39,
+        "fraud_amt_sum": 2030.3,
+        "normal_amt_sum": 3579.68
       },
       {
         "bin_index": 21,
@@ -583,7 +727,9 @@
         "score_max": 0.44,
         "normal_count": 18,
         "fraud_count": 17,
-        "total_count": 35
+        "total_count": 35,
+        "fraud_amt_sum": 2001.09,
+        "normal_amt_sum": 1755.44
       },
       {
         "bin_index": 22,
@@ -591,7 +737,9 @@
         "score_max": 0.46,
         "normal_count": 14,
         "fraud_count": 23,
-        "total_count": 37
+        "total_count": 37,
+        "fraud_amt_sum": 3083.13,
+        "normal_amt_sum": 1962.84
       },
       {
         "bin_index": 23,
@@ -599,7 +747,9 @@
         "score_max": 0.48,
         "normal_count": 24,
         "fraud_count": 17,
-        "total_count": 41
+        "total_count": 41,
+        "fraud_amt_sum": 2403.32,
+        "normal_amt_sum": 2233.77
       },
       {
         "bin_index": 24,
@@ -607,7 +757,9 @@
         "score_max": 0.5,
         "normal_count": 12,
         "fraud_count": 20,
-        "total_count": 32
+        "total_count": 32,
+        "fraud_amt_sum": 4258.55,
+        "normal_amt_sum": 1196.51
       },
       {
         "bin_index": 25,
@@ -615,7 +767,9 @@
         "score_max": 0.52,
         "normal_count": 14,
         "fraud_count": 14,
-        "total_count": 28
+        "total_count": 28,
+        "fraud_amt_sum": 1167.03,
+        "normal_amt_sum": 2157.4
       },
       {
         "bin_index": 26,
@@ -623,7 +777,9 @@
         "score_max": 0.54,
         "normal_count": 9,
         "fraud_count": 17,
-        "total_count": 26
+        "total_count": 26,
+        "fraud_amt_sum": 1759.08,
+        "normal_amt_sum": 703.73
       },
       {
         "bin_index": 27,
@@ -631,7 +787,9 @@
         "score_max": 0.56,
         "normal_count": 18,
         "fraud_count": 23,
-        "total_count": 41
+        "total_count": 41,
+        "fraud_amt_sum": 2073.67,
+        "normal_amt_sum": 1818.54
       },
       {
         "bin_index": 28,
@@ -639,7 +797,9 @@
         "score_max": 0.58,
         "normal_count": 15,
         "fraud_count": 25,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 4438.44,
+        "normal_amt_sum": 1238.16
       },
       {
         "bin_index": 29,
@@ -647,7 +807,9 @@
         "score_max": 0.6,
         "normal_count": 15,
         "fraud_count": 23,
-        "total_count": 38
+        "total_count": 38,
+        "fraud_amt_sum": 2066.73,
+        "normal_amt_sum": 1943.42
       },
       {
         "bin_index": 30,
@@ -655,7 +817,9 @@
         "score_max": 0.62,
         "normal_count": 10,
         "fraud_count": 21,
-        "total_count": 31
+        "total_count": 31,
+        "fraud_amt_sum": 3006.68,
+        "normal_amt_sum": 1247.48
       },
       {
         "bin_index": 31,
@@ -663,7 +827,9 @@
         "score_max": 0.64,
         "normal_count": 14,
         "fraud_count": 26,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 2766.41,
+        "normal_amt_sum": 3119.62
       },
       {
         "bin_index": 32,
@@ -671,7 +837,9 @@
         "score_max": 0.66,
         "normal_count": 7,
         "fraud_count": 19,
-        "total_count": 26
+        "total_count": 26,
+        "fraud_amt_sum": 936.27,
+        "normal_amt_sum": 458.58
       },
       {
         "bin_index": 33,
@@ -679,7 +847,9 @@
         "score_max": 0.68,
         "normal_count": 10,
         "fraud_count": 28,
-        "total_count": 38
+        "total_count": 38,
+        "fraud_amt_sum": 2109.51,
+        "normal_amt_sum": 744.05
       },
       {
         "bin_index": 34,
@@ -687,7 +857,9 @@
         "score_max": 0.7,
         "normal_count": 6,
         "fraud_count": 28,
-        "total_count": 34
+        "total_count": 34,
+        "fraud_amt_sum": 2279.57,
+        "normal_amt_sum": 335.08
       },
       {
         "bin_index": 35,
@@ -695,7 +867,9 @@
         "score_max": 0.72,
         "normal_count": 9,
         "fraud_count": 19,
-        "total_count": 28
+        "total_count": 28,
+        "fraud_amt_sum": 1350.92,
+        "normal_amt_sum": 821.59
       },
       {
         "bin_index": 36,
@@ -703,7 +877,9 @@
         "score_max": 0.74,
         "normal_count": 5,
         "fraud_count": 25,
-        "total_count": 30
+        "total_count": 30,
+        "fraud_amt_sum": 2337.64,
+        "normal_amt_sum": 101.93
       },
       {
         "bin_index": 37,
@@ -711,7 +887,9 @@
         "score_max": 0.76,
         "normal_count": 7,
         "fraud_count": 22,
-        "total_count": 29
+        "total_count": 29,
+        "fraud_amt_sum": 1785.05,
+        "normal_amt_sum": 153.41
       },
       {
         "bin_index": 38,
@@ -719,7 +897,9 @@
         "score_max": 0.78,
         "normal_count": 5,
         "fraud_count": 27,
-        "total_count": 32
+        "total_count": 32,
+        "fraud_amt_sum": 2187.98,
+        "normal_amt_sum": 293.63
       },
       {
         "bin_index": 39,
@@ -727,7 +907,9 @@
         "score_max": 0.8,
         "normal_count": 4,
         "fraud_count": 26,
-        "total_count": 30
+        "total_count": 30,
+        "fraud_amt_sum": 2257.19,
+        "normal_amt_sum": 28.67
       },
       {
         "bin_index": 40,
@@ -735,7 +917,9 @@
         "score_max": 0.82,
         "normal_count": 7,
         "fraud_count": 33,
-        "total_count": 40
+        "total_count": 40,
+        "fraud_amt_sum": 3799.79,
+        "normal_amt_sum": 437.26
       },
       {
         "bin_index": 41,
@@ -743,7 +927,9 @@
         "score_max": 0.84,
         "normal_count": 4,
         "fraud_count": 40,
-        "total_count": 44
+        "total_count": 44,
+        "fraud_amt_sum": 3380.87,
+        "normal_amt_sum": 150.44
       },
       {
         "bin_index": 42,
@@ -751,7 +937,9 @@
         "score_max": 0.86,
         "normal_count": 2,
         "fraud_count": 19,
-        "total_count": 21
+        "total_count": 21,
+        "fraud_amt_sum": 1923.95,
+        "normal_amt_sum": 67.32
       },
       {
         "bin_index": 43,
@@ -759,7 +947,9 @@
         "score_max": 0.88,
         "normal_count": 10,
         "fraud_count": 38,
-        "total_count": 48
+        "total_count": 48,
+        "fraud_amt_sum": 3609.65,
+        "normal_amt_sum": 927.52
       },
       {
         "bin_index": 44,
@@ -767,7 +957,9 @@
         "score_max": 0.9,
         "normal_count": 4,
         "fraud_count": 35,
-        "total_count": 39
+        "total_count": 39,
+        "fraud_amt_sum": 3106.8,
+        "normal_amt_sum": 358.69
       },
       {
         "bin_index": 45,
@@ -775,7 +967,9 @@
         "score_max": 0.92,
         "normal_count": 2,
         "fraud_count": 34,
-        "total_count": 36
+        "total_count": 36,
+        "fraud_amt_sum": 3311.9,
+        "normal_amt_sum": 240.08
       },
       {
         "bin_index": 46,
@@ -783,7 +977,9 @@
         "score_max": 0.94,
         "normal_count": 13,
         "fraud_count": 71,
-        "total_count": 84
+        "total_count": 84,
+        "fraud_amt_sum": 5872.6,
+        "normal_amt_sum": 479.41
       },
       {
         "bin_index": 47,
@@ -791,7 +987,9 @@
         "score_max": 0.96,
         "normal_count": 17,
         "fraud_count": 80,
-        "total_count": 97
+        "total_count": 97,
+        "fraud_amt_sum": 6692.78,
+        "normal_amt_sum": 609.72
       },
       {
         "bin_index": 48,
@@ -799,7 +997,9 @@
         "score_max": 0.98,
         "normal_count": 11,
         "fraud_count": 117,
-        "total_count": 128
+        "total_count": 128,
+        "fraud_amt_sum": 8715.64,
+        "normal_amt_sum": 389.72
       },
       {
         "bin_index": 49,
@@ -807,7 +1007,9 @@
         "score_max": 1.0,
         "normal_count": 14,
         "fraud_count": 321,
-        "total_count": 335
+        "total_count": 335,
+        "fraud_amt_sum": 29643.63,
+        "normal_amt_sum": 810.43
       }
     ]
   }

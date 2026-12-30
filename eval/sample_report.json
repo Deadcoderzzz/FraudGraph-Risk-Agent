@@ -5,42 +5,65 @@
   "true_label": 1,
   "initial_route": "BLOCK",
   "risk_tier_5": "HIGH",
-  "risk_level": "BLOCK",
-  "confidence": 0.92,
-  "summary": "高风险交易：模型评分0.8381，初始路由BLOCK；图分析显示高风险邻居DEVICE_8C7405和DEVICE_309863，社区欺诈率9.85%；反事实分析表明C5和交易金额特征贡献显著风险。High-risk transaction: model score 0.8381, initial route BLOCK; graph shows high-risk neighbors DEVICE_8C7405 and DEVICE_309863, community fraud rate 9.85%; counterfactuals indicate C5 and TransactionAmt contribute significantly to risk.",
-  "action": "BLOCK_AND_PROPAGATE",
-  "dsl_rule_draft": "IF risk_score > 0.8 AND (DEVICE_8C7405 IN neighbors OR DEVICE_309863 IN neighbors) THEN BLOCK_AND_PROPAGATE",
-  "yaml_rule_draft": "rule: high_risk_block\ncondition: risk_score > 0.8 AND (neighbor_ids CONTAINS 'DEVICE_8C7405' OR neighbor_ids CONTAINS 'DEVICE_309863')\naction: BLOCK_AND_PROPAGATE\npriority: 1",
+  "risk_level": "GRAY",
+  "confidence": 0.72,
+  "summary": "Risk score 0.8381 is below the 0.85 hard-block threshold, and the Critic provides strong false-positive evidence (fp_likelihood 0.62): a returning customer with 12 prior train transactions, transaction amount ($171) at 1.14x historical mean ($150.04), and clean direct-entity fraud rate (0.034 < 0.04). The only aggravating signal is a high-risk Louvain community (0.113), which is contextual and insufficient to outweigh the clean entity history. Top risk features (C5 lift 2.96, TransactionAmt lift 1.41) have low bin fraud rates (~4-5%). Per policy, when fp_likelihood >= 0.55 and direct graph entities are clean, prefer GRAY over hard BLOCK.",
+  "action": "STEP_UP_CHALLENGE",
+  "hitl_required": false,
+  "critic_report": {
+    "fp_likelihood": 0.62,
+    "recommended_override": "DOWNGRADE_TO_GRAY",
+    "exculpatory_evidence": [
+      "Returning customer entity with 12 prior train transactions",
+      "TransactionAmt ($171.00) aligns with historical mean ($150.04, ratio=1.14x)",
+      "Directly linked entities have clean train fraud rate (0.034 < 0.04)"
+    ],
+    "aggravating_evidence": [
+      "High-risk Louvain community (0.113 >= 0.08)"
+    ],
+    "defense_argument": "Returning customer with 12 prior train transactions and amount ($171) at 1.14x historical mean ($150.04) is consistent with normal behavior; directly linked entities show clean train fraud rate (0.034 < 0.04). The only aggravating signal is a high-risk Louvain community (0.113), which is a weak contextual feature, while top risk features (C5 lift 2.96, TransactionAmt lift 1.41) have low bin fraud rates (~4-5%) and do not outweigh the clean entity history. Given ~50% FP rate in borderline BLOCK/GRAY alerts with clean entity history, this should be downgraded to GRAY rather than blocked."
+  },
+  "dsl_rule_draft": "IF risk_score >= 0.80 AND risk_score < 0.85 AND direct_entity_max_fraud_rate < 0.04 AND fp_likelihood >= 0.55 THEN action = STEP_UP_CHALLENGE; ELSE IF risk_score >= 0.85 OR direct_entity_max_fraud_rate >= 0.04 THEN action = BLOCK_AND_PROPAGATE; ELSE action = ALLOW",
+  "yaml_rule_draft": "rule: gray_zone_fp_mitigation\nversion: 1\nconditions:\n  - field: risk_score\n    operator: between\n    value: [0.80, 0.85)\n  - field: direct_entity_max_fraud_rate\n    operator: lt\n    value: 0.04\n  - field: fp_likelihood\n    operator: gte\n    value: 0.55\naction: STEP_UP_CHALLENGE\nfallback:\n  - if: risk_score >= 0.85 OR direct_entity_max_fraud_rate >= 0.04\n    action: BLOCK_AND_PROPAGATE\n  - else: ALLOW\nnotes: >\n  Applies to returning customers with clean direct-entity history and moderate risk scores.\n  High-risk community signal alone is insufficient for hard block when fp_likelihood >= 0.55.\n  Entities referenced: DEVICE_8C7405, DEVICE_309863, EMAIL_aol.com_CCBC (allowed IDs only).",
   "evidence_chain": [
     {
       "evidence_id": "EV-3489000-MODEL",
-      "source": "Model+OptBinning",
+      "source": "BehaviorProfiler+OptBinning",
       "confidence": 0.8381,
       "first_seen": "DT+13154560s",
-      "last_seen": "2026-12-24T03:28:36.166518+00:00",
-      "summary": "TX_3489000 scored 0.8381 (HIGH); top risk feature C5 in bin (-inf, 0.50) (bin_fraud_rate=0.0502).",
-      "sha256": "21e82f239431852ed49fbf85b1d65cc777bedb8c38e21e77fd5f7ca97c573a07"
+      "last_seen": "2026-12-30T11:12:41.069800+00:00",
+      "summary": "TX_3489000 scored 0.8381 (HIGH); top risk feature C5 in (-inf, 0.50) (bin_fr=0.0502).",
+      "sha256": "964a0dda9efec0d706297a6be420bf9b83085fecbb48066536c25ce11efe5469"
     },
     {
       "evidence_id": "EV-3489000-GRAPH",
-      "source": "GraphTrace(MCP)",
-      "confidence": 0.747,
+      "source": "GraphInvestigator(MCP)",
+      "confidence": 0.7762,
       "first_seen": "DT+13154560s",
-      "last_seen": "2026-12-24T03:28:36.166518+00:00",
-      "summary": "TX_3489000 2-hop trace traversed 18 nodes / 55 edges; max_community_fraud_rate=0.0985; linked entities=EMAIL_protonma_9430, DEVICE_8C7405, DEVICE_309863.",
-      "sha256": "027e65031a1fa40a0029f610a09d6a6d77c82f94aa6cc0abeea6c7ca870ea5d0"
+      "last_seen": "2026-12-30T11:12:41.069800+00:00",
+      "summary": "TX_3489000 2-hop trace: 18 nodes / 55 edges; max_comm_fr=0.1131; direct_ent_fr=0.0342; entities=EMAIL_protonma_9430, DEVICE_8C7405, DEVICE_309863.",
+      "sha256": "c973501bdc68b2e7cef08952076a4cca28a817f1ebff2a6078d02d42fdcfe293"
     },
     {
-      "evidence_id": "EV-3489000-SOP",
-      "source": "LightRAG+SOP",
+      "evidence_id": "EV-3489000-CRITIC",
+      "source": "Critic(FalsePositiveGuard)",
+      "confidence": 0.88,
+      "first_seen": "Critic-v2.0",
+      "last_seen": "2026-12-30T11:12:41.069800+00:00",
+      "summary": "Critic FP likelihood=0.62 (DOWNGRADE_TO_GRAY): Returning customer with 12 prior train transactions and amount ($171) at 1.14x historical mean ($150.04) is consistent with normal behavior; directly linked entities show clean tra",
+      "sha256": "4deaf284e563f8001226992091faf01adbaaacf69c0ccf2cb9e9ca123a7e4816"
+    },
+    {
+      "evidence_id": "EV-3489000-WIKI",
+      "source": "WikiRAG+SOP",
       "confidence": 0.5,
-      "first_seen": "KB-v1.0",
-      "last_seen": "2026-12-24T03:28:36.166518+00:00",
-      "summary": "Matched SOP-001 (High-Risk Encrypted Email Domain Cash-Out Ring (protonmail.com / anonymous), similarity=0.3200).",
-      "sha256": "fd6fb4b06922034195c72d30598aacd2c19213dccc54e57ab58a9c90409f85f2"
+      "first_seen": "Wiki-v2.0",
+      "last_seen": "2026-12-30T11:12:41.069800+00:00",
+      "summary": "WikiRAG matched SOP-014 (SOP-014 — False-Positive Mitigation for Loyal Low-Risk Recurring Customers, sim=0.3837).",
+      "sha256": "fb27124970ad56ef6f40b1d30b3b2818764d09b0400eefa07f337377c9fdcbce"
     }
   ],
-  "root_sha256": "3eaa9bee51409b7895d5666536299f05a100fb06715e4b34f37e6fac02c20046",
+  "root_sha256": "56f5ac332c3566345becbb29d7fdbb4537c0696fe6685ce8a68244f217068086",
   "counterfactuals": [
     {
       "feature": "C5",
@@ -115,25 +138,28 @@
   ],
   "sop_matches": [
     {
-      "sop_id": "SOP-001",
-      "title": "High-Risk Encrypted Email Domain Cash-Out Ring (protonmail.com / anonymous)",
-      "category": "Identity & Email Risk",
-      "score": 0.32,
-      "excerpt": "SOP-001: High-Risk Encrypted Email Domain Cash-Out Ring. Pattern: Transactions associated with privacy-focused or disposable email domains (such as protonmail.com, anonymous.com, mail.com) combined with high TransactionAmt (> $200) or newly seen uid_card_addr "
+      "doc_id": "sops/SOP-014",
+      "sop_id": "SOP-014",
+      "category": "sops",
+      "title": "SOP-014 — False-Positive Mitigation for Loyal Low-Risk Recurring Customers",
+      "score": 0.3837,
+      "excerpt": "# SOP-014 — False-Positive Mitigation for Loyal Low-Risk Recurring Customers\n\n- Category: False Positive Governance\n\nSOP-014: False-Positive Mitigation for Loyal Recurring Customers. Pattern: Transaction falls in GRAY zone (0.35-0.75) due to temporarily elevated amount, but uid_c"
     },
     {
+      "doc_id": "sops/SOP-004",
       "sop_id": "SOP-004",
-      "title": "Isolated High-Risk Louvain Fraud Community Syndicate",
-      "category": "Graph Community",
-      "score": 0.3067,
-      "excerpt": "SOP-004: Isolated High-Risk Louvain Fraud Community Syndicate. Pattern: Transaction entities belong to a Louvain community with historical train fraud rate > 8% (> 2.5x global baseline ~3.5%) and tightly coupled Card-Device-Address-Email co-occurrence edges. G"
+      "category": "sops",
+      "title": "SOP-004 — Isolated High-Risk Louvain Fraud Community Syndicate",
+      "score": 0.3148,
+      "excerpt": "# SOP-004 — Isolated High-Risk Louvain Fraud Community Syndicate\n\n- Category: Graph Community\n\nSOP-004: Isolated High-Risk Louvain Fraud Community Syndicate. Pattern: Transaction entities belong to a Louvain community with historical train fraud rate > 8% (> 2.5x global baseline "
     },
     {
-      "sop_id": "SOP-008",
-      "title": "Dormant Account Sudden Reactivation Spike (High D1/D10/D15)",
-      "category": "Account Takeover (ATO)",
-      "score": 0.3031,
-      "excerpt": "SOP-008: Dormant Account Sudden Reactivation Spike (ATO). Pattern: Long-dormant account (high D1/D15 delta) suddenly transacts from a new DeviceType/DeviceInfo with TransactionAmt > 2.5x uid_card_addr_amt_mean. Action: Trigger ATO verification workflow; send o"
+      "doc_id": "sops/SOP-005",
+      "sop_id": "SOP-005",
+      "category": "sops",
+      "title": "SOP-005 — Zero-History Entity Cold-Start High-Value Liquidation",
+      "score": 0.302,
+      "excerpt": "# SOP-005 — Zero-History Entity Cold-Start High-Value Liquidation\n\n- Category: Entity History\n\nSOP-005: Zero-History Entity Cold-Start High-Value Liquidation. Pattern: uid_card_addr_tx_cnt == 0 (unseen composite card+address+D1-anchor entity) attempting a single transaction excee"
     }
   ],
   "subgraph": {
@@ -152,9 +178,10 @@
         "degree_centrality": 0.005507,
         "pagerank": 0.000791,
         "community_id": 4,
-        "community_size": 2790,
-        "community_fraud_rate": 0.024711,
-        "node_train_fraud_rate": 0.034175
+        "community_size": 955,
+        "community_fraud_rate": 0.03327,
+        "node_train_fraud_rate": 0.034175,
+        "node_train_tx_cnt": 1346
       },
       {
         "id": "EMAIL_protonma_9430",
@@ -163,10 +190,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.003883,
         "pagerank": 5.2e-05,
-        "community_id": 7,
-        "community_size": 1036,
-        "community_fraud_rate": 0.029335,
-        "node_train_fraud_rate": 0.428571
+        "community_id": 4,
+        "community_size": 955,
+        "community_fraud_rate": 0.03327,
+        "node_train_fraud_rate": 0.428571,
+        "node_train_tx_cnt": 56
       },
       {
         "id": "DEVICE_8C7405",
@@ -175,10 +203,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.001906,
         "pagerank": 2.6e-05,
-        "community_id": 4,
-        "community_size": 2790,
-        "community_fraud_rate": 0.024711,
-        "node_train_fraud_rate": 0.222222
+        "community_id": 6,
+        "community_size": 2069,
+        "community_fraud_rate": 0.020702,
+        "node_train_fraud_rate": 0.222222,
+        "node_train_tx_cnt": 18
       },
       {
         "id": "DEVICE_309863",
@@ -187,10 +216,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.001412,
         "pagerank": 4.5e-05,
-        "community_id": 1,
-        "community_size": 3035,
-        "community_fraud_rate": 0.018887,
-        "node_train_fraud_rate": 0.130435
+        "community_id": 3,
+        "community_size": 3159,
+        "community_fraud_rate": 0.015438,
+        "node_train_fraud_rate": 0.130435,
+        "node_train_tx_cnt": 23
       },
       {
         "id": "EMAIL_outlook._B55D",
@@ -200,9 +230,10 @@
         "degree_centrality": 0.071096,
         "pagerank": 0.00265,
         "community_id": 0,
-        "community_size": 3406,
-        "community_fraud_rate": 0.098511,
-        "node_train_fraud_rate": 0.089014
+        "community_size": 2185,
+        "community_fraud_rate": 0.113122,
+        "node_train_fraud_rate": 0.089014,
+        "node_train_tx_cnt": 3550
       },
       {
         "id": "DEVICE_BD3A16",
@@ -211,10 +242,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.00826,
         "pagerank": 0.00011,
-        "community_id": 0,
-        "community_size": 3406,
-        "community_fraud_rate": 0.098511,
-        "node_train_fraud_rate": 0.078431
+        "community_id": 1,
+        "community_size": 2938,
+        "community_fraud_rate": 0.034897,
+        "node_train_fraud_rate": 0.078431,
+        "node_train_tx_cnt": 102
       },
       {
         "id": "DEVICE_8DEA69",
@@ -223,10 +255,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.014191,
         "pagerank": 0.0003,
-        "community_id": 1,
-        "community_size": 3035,
-        "community_fraud_rate": 0.018887,
-        "node_train_fraud_rate": 0.068027
+        "community_id": 5,
+        "community_size": 967,
+        "community_fraud_rate": 0.028165,
+        "node_train_fraud_rate": 0.068027,
+        "node_train_tx_cnt": 294
       },
       {
         "id": "DEVICE_F5108A",
@@ -236,9 +269,10 @@
         "degree_centrality": 0.322296,
         "pagerank": 0.034457,
         "community_id": 0,
-        "community_size": 3406,
-        "community_fraud_rate": 0.098511,
-        "node_train_fraud_rate": 0.060898
+        "community_size": 2185,
+        "community_fraud_rate": 0.113122,
+        "node_train_fraud_rate": 0.060898,
+        "node_train_tx_cnt": 36668
       },
       {
         "id": "DEVICE_A1D3AB",
@@ -247,10 +281,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.203544,
         "pagerank": 0.016053,
-        "community_id": 2,
-        "community_size": 1719,
-        "community_fraud_rate": 0.034036,
-        "node_train_fraud_rate": 0.059687
+        "community_id": 1,
+        "community_size": 2938,
+        "community_fraud_rate": 0.034897,
+        "node_train_fraud_rate": 0.059687,
+        "node_train_tx_cnt": 16084
       },
       {
         "id": "ADDR_19FF31",
@@ -259,10 +294,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.003742,
         "pagerank": 9.4e-05,
-        "community_id": 2,
-        "community_size": 1719,
-        "community_fraud_rate": 0.034036,
-        "node_train_fraud_rate": 0.056818
+        "community_id": 1,
+        "community_size": 2938,
+        "community_fraud_rate": 0.034897,
+        "node_train_fraud_rate": 0.056818,
+        "node_train_tx_cnt": 88
       },
       {
         "id": "ADDR_4A67F9",
@@ -272,9 +308,10 @@
         "degree_centrality": 0.026405,
         "pagerank": 0.001866,
         "community_id": 4,
-        "community_size": 2790,
-        "community_fraud_rate": 0.024711,
-        "node_train_fraud_rate": 0.05373
+        "community_size": 955,
+        "community_fraud_rate": 0.03327,
+        "node_train_fraud_rate": 0.05373,
+        "node_train_tx_cnt": 2587
       },
       {
         "id": "EMAIL_hotmail._29D9",
@@ -284,9 +321,10 @@
         "degree_centrality": 0.268286,
         "pagerank": 0.024695,
         "community_id": 0,
-        "community_size": 3406,
-        "community_fraud_rate": 0.098511,
-        "node_train_fraud_rate": 0.053448
+        "community_size": 2185,
+        "community_fraud_rate": 0.113122,
+        "node_train_fraud_rate": 0.053448,
+        "node_train_tx_cnt": 32817
       },
       {
         "id": "ADDR_F9901D",
@@ -295,10 +333,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.03869,
         "pagerank": 0.002855,
-        "community_id": 4,
-        "community_size": 2790,
-        "community_fraud_rate": 0.024711,
-        "node_train_fraud_rate": 0.048025
+        "community_id": 6,
+        "community_size": 2069,
+        "community_fraud_rate": 0.020702,
+        "node_train_fraud_rate": 0.048025,
+        "node_train_tx_cnt": 3519
       },
       {
         "id": "EMAIL_gmail.co_744B",
@@ -307,10 +346,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.652994,
         "pagerank": 0.117241,
-        "community_id": 1,
-        "community_size": 3035,
-        "community_fraud_rate": 0.018887,
-        "node_train_fraud_rate": 0.044041
+        "community_id": 3,
+        "community_size": 3159,
+        "community_fraud_rate": 0.015438,
+        "node_train_fraud_rate": 0.044041,
+        "node_train_tx_cnt": 159214
       },
       {
         "id": "EMAIL_suddenli_CE0B",
@@ -319,10 +359,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.004589,
         "pagerank": 9.4e-05,
-        "community_id": 2,
-        "community_size": 1719,
-        "community_fraud_rate": 0.034036,
-        "node_train_fraud_rate": 0.041667
+        "community_id": 1,
+        "community_size": 2938,
+        "community_fraud_rate": 0.034897,
+        "node_train_fraud_rate": 0.041667,
+        "node_train_tx_cnt": 96
       },
       {
         "id": "EMAIL_aol.com_CCBC",
@@ -332,9 +373,10 @@
         "degree_centrality": 0.177633,
         "pagerank": 0.014101,
         "community_id": 5,
-        "community_size": 964,
-        "community_fraud_rate": 0.027422,
-        "node_train_fraud_rate": 0.021063
+        "community_size": 967,
+        "community_fraud_rate": 0.028165,
+        "node_train_fraud_rate": 0.021063,
+        "node_train_tx_cnt": 19798
       },
       {
         "id": "ADDR_29879A",
@@ -343,10 +385,11 @@
         "seen_in_train_graph": true,
         "degree_centrality": 0.030712,
         "pagerank": 0.00188,
-        "community_id": 2,
-        "community_size": 1719,
-        "community_fraud_rate": 0.034036,
-        "node_train_fraud_rate": 0.033427
+        "community_id": 1,
+        "community_size": 2938,
+        "community_fraud_rate": 0.034897,
+        "node_train_fraud_rate": 0.033427,
+        "node_train_tx_cnt": 2483
       }
     ],
     "edges": [
@@ -695,22 +738,21 @@
       "event_type": "AGENT_POLICY_ACTION",
       "transaction_id": 3489000,
       "amount": 171.0,
-      "detail": "LangGraph PolicyAgent issued action=BLOCK_AND_PROPAGATE"
+      "detail": "LangGraph PolicyAgent issued action=STEP_UP_CHALLENGE"
     }
   ],
   "trace_spans": [
     {
-      "span_name": "TriageAgent",
-      "skill_version": "triage-v1.2",
-      "start_ms": 12.45,
+      "span_name": "Supervisor(Triage)",
+      "skill_version": "supervisor-v2.0",
+      "start_ms": 14.16,
       "duration_ms": 0.05,
       "prompt_tokens": null,
       "completion_tokens": null,
       "status": "OK",
       "input_json": {
         "TransactionID": 3489000,
-        "risk_score": 0.8381,
-        "TransactionAmt": 171.0
+        "risk_score": 0.8381
       },
       "output_json": {
         "transaction_id": 3489000,
@@ -719,6 +761,11 @@
         "initial_route": "BLOCK",
         "risk_tier_5": "HIGH",
         "transaction_amt": 171.0,
+        "dispatched_workers_parallel": [
+          "GraphInvestigator",
+          "BehaviorProfiler",
+          "WikiSOPAgent"
+        ],
         "dimensions_to_trace": [
           "card",
           "email",
@@ -728,89 +775,112 @@
       }
     },
     {
-      "span_name": "GraphTraceAgent(MCP)",
-      "skill_version": "graph-trace-mcp-v1.1",
-      "start_ms": 13.52,
-      "duration_ms": 147.07,
+      "span_name": "GraphInvestigator(Parallel)",
+      "skill_version": "graph-investigator-v2.0",
+      "start_ms": 15.82,
+      "duration_ms": 785.09,
       "prompt_tokens": null,
       "completion_tokens": null,
       "status": "OK",
       "input_json": {
         "tx_node_id": "TX_3489000",
-        "hops": 3,
-        "mcp_cypher": "MATCH p=(e {id: 'CARD_ACCAE3'})-[*1..3]-(n) RETURN e.id AS source_id, labels(n) AS neighbor_labels, n.id AS neighbor_id, length(p) AS hop_distance LIMIT 50"
+        "hops": 3
       },
       "output_json": {
         "node_count": 18,
-        "edge_count": 55,
-        "max_community_fraud_rate": 0.098511,
-        "high_risk_neighbor_ids": [
-          "EMAIL_protonma_9430",
-          "DEVICE_8C7405",
-          "DEVICE_309863"
-        ]
+        "max_community_fraud_rate": 0.113122,
+        "direct_entity_max_fraud_rate": 0.034175
       }
     },
     {
-      "span_name": "ExplainAgent(LightRAG)",
-      "skill_version": "explain-optbin-rag-v1.1",
-      "start_ms": 161.85,
-      "duration_ms": 2919.42,
+      "span_name": "BehaviorProfiler(Parallel)",
+      "skill_version": "behavior-profiler-v2.0",
+      "start_ms": 21.41,
+      "duration_ms": 969.15,
       "prompt_tokens": null,
       "completion_tokens": null,
       "status": "OK",
       "input_json": {
-        "sop_query": "fraud risk features C5 TransactionAmt TransactionAmt_log email aol.com device  amount 171.00 community_fraud_rate 0.099 uid_tx_cnt 12"
+        "TransactionID": 3489000,
+        "TransactionAmt": 171.0
       },
       "output_json": {
         "top_risk_features": [
           "C5",
           "TransactionAmt",
-          "TransactionAmt_log",
-          "uid_card_addr_tx_cnt",
-          "C6"
+          "TransactionAmt_log"
         ],
+        "exculpatory_signals_count": 2
+      }
+    },
+    {
+      "span_name": "WikiSOPAgent(Parallel)",
+      "skill_version": "wikirag-sop-v2.0",
+      "start_ms": 28.0,
+      "duration_ms": 825.98,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "status": "OK",
+      "input_json": {
+        "query": "fraud SOP email aol.com device  amount 171.00 uid_tx_cnt 12 false positive loyal customer"
+      },
+      "output_json": {
         "matched_sops": [
-          "SOP-001",
+          "SOP-014",
           "SOP-004",
-          "SOP-008"
+          "SOP-005"
         ]
       }
     },
     {
-      "span_name": "PolicyAgent(DeepSeek)",
-      "skill_version": "policy-deepseek-v1.2",
-      "start_ms": 3083.7,
-      "duration_ms": 2278.62,
-      "prompt_tokens": 979,
-      "completion_tokens": 275,
+      "span_name": "CriticAgent(Challenger)",
+      "skill_version": "critic-challenger-v2.0",
+      "start_ms": 992.02,
+      "duration_ms": 1218.41,
+      "prompt_tokens": 366,
+      "completion_tokens": 179,
       "status": "OK",
       "input_json": {
-        "TransactionID": 3489000,
-        "initial_route": "BLOCK",
+        "exculpatory_cnt": 3,
+        "aggravating_cnt": 1
+      },
+      "output_json": {
+        "fp_likelihood": 0.62,
+        "recommended_override": "DOWNGRADE_TO_GRAY"
+      }
+    },
+    {
+      "span_name": "PolicyAgent(HITL)",
+      "skill_version": "policy-hitl-v2.0",
+      "start_ms": 2211.13,
+      "duration_ms": 2324.51,
+      "prompt_tokens": 1256,
+      "completion_tokens": 549,
+      "status": "OK",
+      "input_json": {
+        "critic_override": "DOWNGRADE_TO_GRAY",
         "allowed_ids_cnt": 18
       },
       "output_json": {
-        "risk_level": "BLOCK",
-        "action": "BLOCK_AND_PROPAGATE",
-        "confidence": 0.92
+        "risk_level": "GRAY",
+        "action": "STEP_UP_CHALLENGE",
+        "hitl_required": false
       }
     },
     {
       "span_name": "HarnessGuard",
-      "skill_version": "harness-v1.0",
-      "start_ms": 5363.34,
-      "duration_ms": 0.17,
+      "skill_version": "harness-v2.0",
+      "start_ms": 4535.33,
+      "duration_ms": 0.32,
       "prompt_tokens": null,
       "completion_tokens": null,
       "status": "PASS",
       "input_json": {
-        "cited_ids_count": 4
+        "cited_ids_count": 5
       },
       "output_json": {
         "citation_passed": true,
-        "hallucinated_ids": [],
-        "budget_ok": true
+        "hallucinated_ids": []
       }
     }
   ],
@@ -818,13 +888,14 @@
     "cypher_guard_passed": true,
     "budget_guard_passed": true,
     "steps_used": 5,
-    "elapsed_sec": 5.3633,
+    "elapsed_sec": 4.5353,
     "citation_check": {
       "guard": "evidence_anti_hallucination_guard",
       "passed": true,
       "cited_ids": [
         "DEVICE_309863",
         "DEVICE_8C7405",
+        "EMAIL_aol.com_CCBC",
         "EMAIL_protonma_9430",
         "TX_3489000"
       ],

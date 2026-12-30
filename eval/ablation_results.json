@@ -50,7 +50,7 @@
           "pr_auc": 0.556148,
           "ks": 0.67428,
           "recall_at_fpr_2pct": 0.546546,
-          "psi": 0.053096
+          "psi": 0.006177
         }
       }
     },
@@ -103,7 +103,7 @@
           "pr_auc": 0.575102,
           "ks": 0.676115,
           "recall_at_fpr_2pct": 0.56698,
-          "psi": 0.0
+          "psi": 0.004484
         }
       }
     }
@@ -137,5 +137,6 @@
         "recall_at_fpr_2pct": 0.02011
       }
     }
-  }
+  },
+  "psi_method": "10_quantile_bins_train_fitted"
 }

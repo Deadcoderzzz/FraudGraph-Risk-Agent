@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-24T03:30:37.022741+00:00",
+  "generated_at_utc": "2026-12-30T11:16:34.869773+00:00",
   "metric": "jensen_shannon_distance_base2",
   "thresholds": {
     "stable_lt": 0.1,
     "watch_lt": 0.2,
     "drift_gte": 0.2
   },
-  "overall_score_psi": 0.053096,
+  "overall_score_psi": 0.004484,
   "features": [
     {
       "feature": "uid_card_addr_amt_mean",
