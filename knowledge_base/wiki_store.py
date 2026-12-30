@@ -130,16 +130,40 @@ def _rebuild_index_and_vectors(wiki_dir: Path) -> dict[str, Any]:
     }
 
 
-def init_wiki_store(project_dir: Path | None = None) -> dict[str, Any]:
-    """Initialize unified WikiRAG store with semantic layer & all 15 fraud SOPs."""
+def init_wiki_store(project_dir: Path | None = None, force: bool = False) -> dict[str, Any]:
+    """Initialize unified WikiRAG store with semantic layer & 15 fraud SOPs (idempotent unless force=True)."""
     proj = project_dir or resolve_project_dir()
     wiki_dir = proj / "knowledge_base" / "wiki"
+    catalog_path = wiki_dir / "wiki_catalog.json"
+    meta_path = proj / "knowledge_base" / "wiki_meta.json"
+    schema_path = wiki_dir / "schema" / "ieee_cis_semantic_layer.md"
+
+    if (
+        not force
+        and catalog_path.exists()
+        and schema_path.exists()
+        and len(list((wiki_dir / "sops").glob("*.md"))) >= len(SOP_DOCUMENTS)
+    ):
+        if meta_path.exists():
+            try:
+                return json.loads(meta_path.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        pages = json.loads(catalog_path.read_text(encoding="utf-8"))
+        return {
+            "wiki_dir": str(wiki_dir),
+            "total_pages": len(pages),
+            "categories": {
+                sub: sum(1 for p in pages if p.get("category") == sub)
+                for sub in ("schema", "sops", "metrics", "false_positives")
+            },
+            "milvus_lite_indexed": (proj / "knowledge_base" / "wiki_milvus.db").exists(),
+        }
+
     for sub in ("schema", "sops", "metrics", "false_positives"):
         (wiki_dir / sub).mkdir(parents=True, exist_ok=True)
 
-    (wiki_dir / "schema" / "ieee_cis_semantic_layer.md").write_text(
-        SEMANTIC_LAYER_MD, encoding="utf-8"
-    )
+    schema_path.write_text(SEMANTIC_LAYER_MD, encoding="utf-8")
     for doc in SOP_DOCUMENTS:
         p = wiki_dir / "sops" / f"{doc['sop_id']}.md"
         p.write_text(
@@ -150,9 +174,7 @@ def init_wiki_store(project_dir: Path | None = None) -> dict[str, Any]:
         )
 
     meta = _rebuild_index_and_vectors(wiki_dir)
-    (proj / "knowledge_base" / "wiki_meta.json").write_text(
-        json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     return meta
 
 
@@ -180,7 +202,7 @@ def ingest_sql_finding_to_wiki(
         f"- Business Metric Definition: {metric_definition}\n\n"
         f"## Validated Read-Only SQL\n\n```sql\n{sql.strip()}\n```\n\n"
         f"## Observed Result Snapshot\n\n```json\n"
-        f"{json.dumps(result_preview, indent=2, ensure_ascii=False)[:1200]}\n```\n"
+        f"{json.dumps(result_preview, indent=2, ensure_ascii=False, default=str)[:1200]}\n```\n"
     )
     md_path.write_text(md, encoding="utf-8")
     meta = _rebuild_index_and_vectors(wiki_dir)
@@ -205,7 +227,7 @@ def ingest_fp_case_to_wiki(
         f"# False-Positive Exemption: {case_id} (TX_{transaction_id})\n\n"
         f"- Recorded UTC: `{datetime.now(timezone.utc).isoformat()}`\n"
         f"- Analyst Override Reason: {reason}\n\n"
-        f"## Exculpatory Signals\n\n```json\n{json.dumps(signals, indent=2, ensure_ascii=False)}\n```\n"
+        f"## Exculpatory Signals\n\n```json\n{json.dumps(signals, indent=2, ensure_ascii=False, default=str)}\n```\n"
     )
     md_path.write_text(md, encoding="utf-8")
     meta = _rebuild_index_and_vectors(wiki_dir)
