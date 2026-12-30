@@ -92,13 +92,35 @@ def eval_risk_metrics(y_true: np.ndarray | pd.Series, y_prob: np.ndarray | pd.Se
 def compute_psi(
     expected_prob: np.ndarray | pd.Series,
     actual_prob: np.ndarray | pd.Series,
+    buckets: int = 10,
 ) -> float:
-    """Compute PSI between train and OOT score distributions using `toad.metrics.PSI`."""
-    psi_val = toad.metrics.PSI(
-        pd.Series(np.asarray(expected_prob, dtype=np.float64)),
-        pd.Series(np.asarray(actual_prob, dtype=np.float64)),
-    )
-    return round(float(psi_val), 6)
+    """
+    Compute Population Stability Index (PSI) between train and OOT score distributions
+    using explicit quantile bins fitted strictly on `expected_prob` (prevents toad's
+    auto-binning collapse to 0.0 on heavily skewed GBDT probability distributions).
+    """
+    exp = np.asarray(expected_prob, dtype=np.float64)
+    act = np.asarray(actual_prob, dtype=np.float64)
+    exp = exp[~np.isnan(exp)]
+    act = act[~np.isnan(act)]
+    if len(exp) == 0 or len(act) == 0:
+        return 0.0
+
+    quantiles = np.linspace(0.0, 1.0, buckets + 1)
+    edges = np.unique(np.quantile(exp, quantiles))
+    if len(edges) < 3:
+        edges = np.linspace(float(min(exp.min(), act.min())), float(max(exp.max(), act.max())) + 1e-9, buckets + 1)
+    edges[0] = -np.inf
+    edges[-1] = np.inf
+
+    exp_counts, _ = np.histogram(exp, bins=edges)
+    act_counts, _ = np.histogram(act, bins=edges)
+
+    eps = 1e-6
+    exp_pct = np.clip(exp_counts / max(exp_counts.sum(), 1), eps, 1.0)
+    act_pct = np.clip(act_counts / max(act_counts.sum(), 1), eps, 1.0)
+    psi_val = float(np.sum((act_pct - exp_pct) * np.log(act_pct / exp_pct)))
+    return round(psi_val, 6)
 
 
 def _prepare_binning_inputs(
