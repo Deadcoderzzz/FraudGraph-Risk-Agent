@@ -97,7 +97,7 @@ def record_walkthrough(url: str, project_dir: Path) -> dict[str, str]:
             keep_segments.append((s0, s1))
 
         # 0. Open Studio & Load 20K IEEE-CIS slice into DuckDB
-        page.goto(url, wait_until="networkidle", timeout=60000)
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_selector("button:has-text('载入内置数据入库 DuckDB')", timeout=30000)
         set_banner("Step 0/4 · FraudGraph Risk Agent Studio — 载入 20,000 行 IEEE-CIS 入库 DuckDB")
         s0 = t_now()
@@ -179,11 +179,9 @@ def record_walkthrough(url: str, project_dir: Path) -> dict[str, str]:
         time.sleep(0.5)
         s0 = t_now()
         slider = page.locator("input[type='range']").last
-        slider.fill("0.20")
-        slider.dispatch_event("input")
+        slider.evaluate("el => { el.value = '0.20'; el.dispatchEvent(new Event('input', {bubbles:true})); }")
         time.sleep(2.4)
-        slider.fill("0.45")
-        slider.dispatch_event("input")
+        slider.evaluate("el => { el.value = '0.45'; el.dispatchEvent(new Event('input', {bubbles:true})); }")
         time.sleep(2.8)
         keep_segments.append((s0, t_now()))
 
