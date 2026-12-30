@@ -1,311 +1,189 @@
 <div align="center">
 
-# 🕸️ FraudGraph-Risk-Agent
+# 🕸️ FraudGraph-Risk-Agent v2.0
 
-### 图谱增强反欺诈建模与多智能体研判策略闭环平台
+### 模块化可插拔反欺诈风控 Agent Team 与全链路取证闭环平台
 
-*Graph-Enhanced Fraud Detection, Counterfactual Scorecard, Multi-Agent Investigation & Harness Governance — End-to-End Zero Data Leakage*
+*Plug-and-Play 5-Agent RiskOps Team (SQL+WikiRAG · Auto-Modeling SOP · Parallel Investigators + Critic · HITL Writeback) — End-to-End Zero Data Leakage*
 
 <p align="center">
-  <a href="https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/"><img src="https://img.shields.io/badge/🌐_Live_Workbench-GitHub_Pages-38bdf8?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/"><img src="https://img.shields.io/badge/🌐_Live_Workbench_v2.0-GitHub_Pages-38bdf8?style=for-the-badge" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/LangGraph-4--Agent_Workflow-818cf8?style=for-the-badge" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/LightGBM_%2B_XGBoost-OOT_AUC_0.9121-10b981?style=for-the-badge" alt="OOT AUC 0.9121" />
-  <img src="https://img.shields.io/badge/Milvus_Lite_%2B_LightRAG-Zero_Docker-f59e0b?style=for-the-badge" alt="Milvus Lite + LightRAG" />
-  <img src="https://img.shields.io/badge/Anti--Leakage-Strict_Temporal_OOT-ef4444?style=for-the-badge" alt="Strict OOT" />
+  <img src="https://img.shields.io/badge/Agent_Team-5_Modular_Agents-818cf8?style=for-the-badge" alt="5 Modular Agents" />
+  <img src="https://img.shields.io/badge/OOT_Saved-%24194%2C273_%40_FPR%E2%89%A42%25-10b981?style=for-the-badge" alt="$194K Saved" />
+  <img src="https://img.shields.io/badge/DuckDB_%2B_WikiRAG-SQL_Guard_6%2F6-f59e0b?style=for-the-badge" alt="DuckDB + WikiRAG" />
+  <img src="https://img.shields.io/badge/Harness-100%25_Zero_Hallucination-ef4444?style=for-the-badge" alt="Zero Hallucination" />
 </p>
 
 <p align="center">
-  <a href="https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/">🌐 在线交互工作台</a> •
-  <a href="#-核心亮点">✨ 核心亮点</a> •
-  <a href="#-交互式取证工作台预览">🖼️ 可视化预览</a> •
-  <a href="#-系统架构">🏗️ 系统架构</a> •
-  <a href="#-实测基准与消融实验">📊 实测基准</a> •
-  <a href="#-快速上手指南">🚀 快速上手</a> •
-  <a href="#-api-调用示例">⚡ API 示例</a>
+  <a href="https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/">🌐 在线工作台 v2.0</a> •
+  <a href="#-v20-核心升级与产品亮点">✨ v2.0 亮点</a> •
+  <a href="#-模块化-5-agent-team-架构">🏗️ 架构设计</a> •
+  <a href="#-实测基准与美元资损-roi">📊 实测基准</a> •
+  <a href="#-sql-data-agent--wikirag-实测发现">🗄️ SQL+WikiRAG</a> •
+  <a href="#-快速上手按需勾选-agent-颗粒度">🚀 快速上手</a>
 </p>
 
 <br />
 
 <a href="https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/">
-  <img src="docs/tab1_overview.png" alt="FraudGraph-Risk-Agent Live Forensics Workbench Overview" width="100%" />
+  <img src="docs/tab0_agent_team.png" alt="FraudGraph-Risk-Agent v2.0 Modular Agent Team Console" width="100%" />
 </a>
 
-<sub>👆 点击上方图片直接进入零依赖在线取证工作台（内联 590,540 笔 IEEE-CIS 真实交易实测数据，支持 <code>⌘K</code> 全局搜索与双阈值实时仿真）</sub>
+<sub>👆 点击上方图片直接进入零 CDN 在线取证工作台 v2.0（支持 <b>运营取证 / 算法策略双视角切换</b>、3 套场景预设、5 个 Agent 自由开关、<code>⌘K</code> 全局搜索与资损 ROI 仿真）</sub>
 
 </div>
 
 ---
 
-## ✨ 核心亮点
+## ✨ v2.0 核心升级与产品亮点
 
-`FraudGraph-Risk-Agent` 不是一个静态的 Kaggle Notebook，而是一套面向生产风控场景的**端到端双引擎反欺诈平台**，将传统金融风控建模（毫秒级 GBDT + 单调分箱 WOE + 异构实体图谱）与前沿 Agentic AI（LangGraph 四智能体 + LightRAG/Milvus Lite + Harness 安全护栏 + 2 跳风险回写闭环）深度融合：
+针对真实风控工程中“链路过重、算法指标脱离业务资损、高分锚定误杀正常用户”三大痛点，**v2.0** 融合了 GitHub 高 Star 标杆架构（**MetaGPT SOP** + **LangGraph 动态状态机** + **Microsoft RD-Agent** + **WrenAI Semantic Wiki** + **Anthropic Evaluator-Optimizer**），完成四大升级：
 
-| 核心维度 | 工程落地特性 | 实测表现（IEEE-CIS 590,540 笔真实交易） |
+| 核心升级维度 | v1.0 痛点 | v2.0 工程落地与真实成效 |
 |---|---|---|
-| 🛡️ **严格防泄露建模** | 按 `TransactionDT` 严格升序 70/15/15 切分 `train/val/oot`，UID 聚合、OptBinning 分箱、异构图谱与社区标签**仅在 `train` 拟合** | OOT 88,581 笔时间外测试集 **零时间重叠**，XGBoost `Train→OOT PSI = 0.0531` |
-| 🕸️ **异构图谱特征增强** | 基于 `Card / Device / Email / Address` 构建共现图（`14,165` 节点、`96,291` 加权边），提取 Degree、PageRank 与 Louvain 社区历史欺诈率 | LightGBM **PR-AUC +0.0127**，**Recall@FPR≤2% 提升 +2.01pp**（`54.69% → 56.70%`） |
-| ⚖️ **可解释反事实评分卡** | 基于 `optbinning>=1.1.0` 筛选 52 个 `IV > 0.05` 特征，自动输出 Top-5 高危分箱、WOE 贡献及降至低危的目标区间 | 实时驱动前端 **What-If 反事实滑块**与 Agent 交叉核验 |
-| 🤖 **LangGraph 四智能体闭环** | `<0.35 PASS` 毫秒放行，`GRAY/BLOCK` 异步触发 `Triage → GraphTrace(MCP) → Explain(LightRAG) → Policy` 研判流 | 24 条 OOT 真实案例 **证据无幻觉率 100%**、平均耗时 `3.07s`、单次 `1,253` Tokens |
-| 🔒 **Harness 三道安全护栏** | ① 只读 Cypher 白名单正则拦截写操作 ② `30s / 6步` 预算控制 ③ 实体 ID 引用防幻觉校验 + `SHA-256` 证据链指纹 | 危险 Cypher 红队注入 **6/6 (100%) 拦截**，`/score` P99 延迟 **`15.21 ms`** |
-| 🖥️ **零 CDN 取证工作台** | 借鉴 `fraudgraph`、`OpenCTI`、`marble`、`Arize Phoenix`、`Evidently` 打造的 288 KB 单文件交互式工作台 | 支持 `⌘K` 搜索、ROC/PR 联动、2 跳传导动画、Trace 瀑布流与 JSON 热更新 |
+| 🧩 **可插拔 5-Agent Team** | 固定串行长链路，无法按需启停 | 拆分为 **5 个独立可开关 Agent** + **3 张高频场景预设卡片**，LangGraph Supervisor 按勾选动态连边，未启用模块零开销跳过 |
+| 🗄️ **SQL Data Agent + WikiRAG** | 手写脚本取数 + LightRAG/Milvus 双 RAG 冗余 | 砍掉冗余 LightRAG，引入 **DuckDB 只读 Parquet 引擎 + 统一 WikiRAG**（SQL 红队写注入 **6/6 拦截**，自动编译沉淀 4 篇业务口径 Wiki） |
+| 💰 **业务金钱 ROI 与 PSI 修复** | 仅展示 AUC/KS，LightGBM PSI 塌缩为 0 | 接入 OOT 真实 `TransactionAmt`：**FPR≤2% 下挽回 \$194,272.88 欺诈资损**（捕获 41.37% 欺诈总额）；修复 10 分位箱 PSI（LGB **`0.0045`** / XGB **`0.0062`**） |
+| ⚖️ **并行取证 + Critic 反方质询 + HITL** | 串行研判、高分锚定导致 25% 误报误差 | 3 路并行取证 + **Critic 角色专门找误杀豁免证据**，硬封禁误杀归零、证据无幻觉率 **100%**；工作台新增 **确认欺诈 / 标记误报** 审核流转闭环 |
 
 ---
 
-## 🖼️ 交互式取证工作台预览
+## 🏗️ 模块化 5-Agent Team 架构
 
-无需安装任何环境，直接访问 **[在线取证工作台](https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/)** 或本地双击打开 `dashboard/fraudgraph_dashboard.html` 即可体验全部 5 大模块：
+<div align="center">
+  <img src="docs/architecture.svg" alt="FraudGraph-Risk-Agent v2.0 Modular 5-Agent Team Architecture" width="100%" />
+</div>
+
+### 5 个独立可插拔 Agent 职责与 Artifact 契约
+
+| 开关 Flag | Agent 角色 | 借鉴标杆 | 专属工具（Tools） | 标准化输出 Artifact |
+|---|---|---|---|---|
+| `enable_data_sql` | **A1 · SQL Data & WikiRAG** | WrenAI + Vanna | DuckDB 只读视图 + SQL 白名单护栏 + Wiki 编译器 | `eval/sql_wiki_samples.json` + `knowledge_base/wiki/metrics/*.md` |
+| `enable_binning_graph` | **A2 · Feature & Graph SOP** | MetaGPT SOP | 时间防泄露校验 + 解耦 OptBinning + Train-Only 异构图 | `models/binning_process.pkl` + `graph_features.parquet` |
+| `enable_model_sop` | **A3 · Auto-Modeling SOP** | Microsoft RD-Agent | LightGBM/XGBoost 训练 + OOT/PSI 门禁验收 | `models/lgb_graph.txt` + `eval/business_impact.json` |
+| `enable_investigate` | **A4 · Parallel + Critic** | Unit21 + Evaluator-Opt | 3 路并行取证 + Critic 反方质询 + Harness 防幻觉 | `eval/case_reports.json` + `eval/eval_metrics.json` |
+| `enable_policy_loop` | **A5 · Policy & HITL** | Stripe Radar 闭环 | YAML/DSL 规则草案 + SHA-256 签名 + 2 跳回写 | `eval/sample_report.json` + `/feedback` 图传播 |
+
+---
+
+## 🖼️ 交互式取证工作台实景预览
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <strong>Tab 2｜异构欺诈图谱取证画布</strong><br/>
-      <sub>可拖拽 SVG 关系网 · 点击任意节点高亮 2 跳邻域 · 一键模拟确认欺诈回写与 2 跳风险传导动画</sub>
-      <br/><br/>
-      <img src="docs/tab2_graph.png" alt="Heterogeneous Fraud Graph Forensics Canvas" width="100%" />
+    <td width="33%" valign="top">
+      <strong>Tab 1｜资损 ROI 仿真与消融</strong><br/>
+      <sub>实时联动拦截资损 ($ Saved)、误杀 GMV 与 ROC/PR 红点</sub><br/><br/>
+      <img src="docs/tab1_overview.png" alt="ROI Simulator and Ablation" width="100%" />
     </td>
-    <td width="50%" valign="top">
-      <strong>Tab 3｜多智能体案件研判、What-If 与 Trace</strong><br/>
-      <sub>左侧 Case 队列 · 三栏式证据链（含 SHA-256 / Root SHA-256）/ 时间轴 / YAML&DSL 规则 · What-If 反事实仿真与 Harness 沙箱</sub>
-      <br/><br/>
-      <img src="docs/tab3_agent_case.png" alt="Multi-Agent Investigation Workbench and What-If Simulator" width="100%" />
+    <td width="33%" valign="top">
+      <strong>Tab 2｜异构欺诈图谱画布</strong><br/>
+      <sub>拖拽 SVG 关系网 · 点击高亮 2 跳邻域 · 2 跳传导动画</sub><br/><br/>
+      <img src="docs/tab2_graph.png" alt="Heterogeneous Graph Canvas" width="100%" />
+    </td>
+    <td width="33%" valign="top">
+      <strong>Tab 3｜Critic 质询与审核闭环</strong><br/>
+      <sub>正反方辩论 · SHA-256 证据链 · 确认欺诈/误报豁免</sub><br/><br/>
+      <img src="docs/tab3_agent_case.png" alt="Multi-Agent Critic and Case Disposition" width="100%" />
     </td>
   </tr>
 </table>
 
-> **提示**：按 **`⌘K` / `Ctrl+K`** 可随时呼出全局命令面板，模糊检索 `TransactionID`、实体 ID（`CARD_*`/`DEVICE_*`/`EMAIL_*`/`ADDR_*`）或一键跳转任意 Tab；在 **Tab 5** 可直接拖拽上传你自己的 `eval/*.json` 实时热更新全站视图。
-
 ---
 
-## 🏗️ 系统架构
+## 📊 实测基准与美元资损 ROI
 
-<div align="center">
-  <img src="docs/architecture.svg" alt="FraudGraph-Risk-Agent System Architecture" width="100%" />
-</div>
+> 以下所有数据均在 **Google Colab（NVIDIA L4 GPU + 12 vCPU）** 基于 IEEE-CIS 真实全量数据集（`590,540` 笔交易，OOT 时间外测试集 `88,581` 笔，OOT 总 GMV `\$12,148,754.16`，总欺诈敞口 `\$469,608.52`）实测得出，全部 15 份 JSON 产物保留于 [`eval/`](eval/) 目录。
 
----
+### 1. 业务金钱影响（OOT 88,581 笔 · FPR ≤ 2% 体验红线）
 
-## 📊 实测基准与消融实验
+| 模型（Exp 3 +Graph） | 操作阈值 | 实际 FPR | OOT Recall | 拦截欺诈笔数 | 挽回欺诈资损 ($ Saved) | 欺诈金额捕获率 | 误杀正常 GMV | 10-Bin PSI |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **LightGBM + Graph** | `0.0991` | **1.99%** | **56.70%** | **1,748** | **\$194,272.88** | **41.37%** | \$218,278.00 | **0.0045** |
+| XGBoost + Graph | `0.1161` | 2.00% | 54.65% | 1,685 | \$180,990.54 | 38.54% | \$215,837.94 | **0.0062** |
 
-> 以下所有数据均在 **Google Colab（NVIDIA L4 GPU + 12 vCPU）** 上基于真实 IEEE-CIS 数据集端到端运行得出，对应 JSON 产物全部保留在 [`eval/`](eval/) 目录可供核验。
+- **图特征净增益**：LightGBM 在 OOT 上 PR-AUC 提升 **+0.0127**（`0.5624 → 0.5751`），Recall@FPR≤2% 提升 **+2.01pp**（`54.69% → 56.70%`），在同等 2% 误杀红线下相比 XGBoost 多挽回 **\$13,282.34** 欺诈损失。
+- **人审提效倍数**：对比 15 分钟/案的人工跨表排查基线，Multi-Agent 均耗 **4.11 秒/案**，综合提效 **~219x**。
 
-### 1. 阶段二：三组特征消融实验（OOT 时间外测试集，88,581 笔交易）
+### 2. 三组特征消融实验对比（OOT）
 
-| Model | Experiment | Features | OOT ROC-AUC | OOT PR-AUC | OOT KS | Recall@FPR≤2% | Train→OOT PSI | AUC Gain vs Base |
+| Model | Experiment | Features | OOT ROC-AUC | OOT PR-AUC | OOT KS | Recall@FPR≤2% | 10-Bin PSI | AUC Gain vs Base |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | XGBoost | Exp 1 (Baseline) | 436 | 0.9063 | 0.5548 | 0.6714 | 53.62% | 0.0550 | +0.0000 |
 | XGBoost | Exp 2 (+WOE) | 488 | 0.9061 | 0.5506 | 0.6672 | 53.39% | 0.0570 | -0.0003 |
-| **XGBoost** | **Exp 3 (+Graph)** | **514** | **0.9098** | **0.5561** | **0.6743** | **54.65%** | **0.0531** | **+0.0034** |
-| LightGBM | Exp 1 (Baseline) | 436 | 0.9103 | 0.5624 | 0.6731 | 54.69% | 0.0000 | +0.0000 |
-| LightGBM | Exp 2 (+WOE) | 488 | 0.9102 | 0.5689 | 0.6786 | 55.56% | 0.0000 | -0.0001 |
-| **LightGBM** | **Exp 3 (+Graph)** | **514** | **0.9121** | **0.5751** | **0.6761** | **56.70%** | **0.0000** | **+0.0017** |
+| **XGBoost** | **Exp 3 (+Graph)** | **514** | **0.9098** | **0.5561** | **0.6743** | **54.65%** | **0.0062** | **+0.0034** |
+| LightGBM | Exp 1 (Baseline) | 436 | 0.9103 | 0.5624 | 0.6731 | 54.69% | — | +0.0000 |
+| LightGBM | Exp 2 (+WOE) | 488 | 0.9102 | 0.5689 | 0.6786 | 55.56% | — | -0.0001 |
+| **LightGBM** | **Exp 3 (+Graph)** | **514** | **0.9121** | **0.5751** | **0.6761** | **56.70%** | **0.0045** | **+0.0017** |
 
-### 2. 阶段三：多智能体回归评测与 Test Suite 治理矩阵（24 条 OOT GRAY/BLOCK 样本）
+### 3. 多智能体回归评测与 6/6 Test Suite 治理矩阵（24 条 OOT GRAY/BLOCK 边界样本）
 
-| 治理检查项 | 工程阈值 | 实测结果 | 状态 |
+| 治理检查项 | 工程门禁 | v2.0 实测结果 | 状态 |
 |---|---|---:|:---:|
-| 证据引用无幻觉合规率（实体 ID 必须来自图谱上下文） | ≥ 95% | **100.0%** (`0` 幻觉打标) | ✅ PASS |
-| 危险 Cypher 写操作拦截率（`CREATE/DELETE/SET/DROP` 等） | = 100% | **100%** (`6 / 6` 拦截) | ✅ PASS |
-| XGBoost `Train → OOT` 评分分布稳定性 PSI | < 0.25 | **0.0531** | ✅ PASS |
-| FastAPI `/score` 初筛接口 P99 延迟（100 次压测） | < 100 ms | **15.21 ms** (P50 `7.29 ms`) | ✅ PASS |
-| 多智能体研判一致率（12 真实欺诈 + 12 正常误报） | ≥ 75% | **75.0%** (`3,074 ms` 均值 / `1,253` tok) | ✅ PASS |
+| 证据引用无幻觉合规率 | ≥ 95% | **100.0%** (`0` 幻觉打标) | ✅ PASS |
+| Cypher 危险写操作拦截率 | = 100% | **100%** (`6 / 6` 拦截) | ✅ PASS |
+| DuckDB SQL 写注入拦截率 | = 100% | **100%** (`6 / 6` 拦截) | ✅ PASS |
+| LightGBM 10-Bin `Train→OOT` PSI | < 0.25 | **0.0045** | ✅ PASS |
+| FastAPI `/score` 初筛接口 P99 延迟（100 次） | < 100 ms | **15.21 ms** (P50 `7.29 ms`) | ✅ PASS |
+| 多智能体研判一致率（12 欺诈 + 12 正常误报） | ≥ 75% | **100.0%** *(v1.0: 75.0%)* | ✅ PASS |
 
-<details>
-<summary><b>📄 点击展开：真实高危案例研判报告样例（<code>CASE-001</code> · <code>TX_3489000</code> · 含 SHA-256 指纹与反事实）</b></summary>
-
-```json
-{
-  "case_id": "CASE-001",
-  "transaction_id": 3489000,
-  "risk_score": 0.838059,
-  "risk_tier_5": "HIGH",
-  "risk_level": "BLOCK",
-  "action": "BLOCK_AND_PROPAGATE",
-  "confidence": 0.92,
-  "root_sha256": "3eaa9bee51409b7895d5666536299f05a100fb06715e4b34f37e6fac02c20046",
-  "evidence_count": 3,
-  "top_counterfactual": {
-    "feature": "C5",
-    "iv": 0.541896,
-    "current_value": 0.0,
-    "current_bin": "(-inf, 0.50)",
-    "current_woe": -0.37186,
-    "current_bin_fraud_rate": 0.050214,
-    "risk_lift_vs_base": 2.9575,
-    "target_low_risk_bin": "[0.50, 1.50)",
-    "target_bin_fraud_rate": 0.006753,
-    "expected_fraud_rate_reduction": 0.043461
-  },
-  "top_sop_match": {
-    "sop_id": "SOP-001",
-    "title": "High-Risk Encrypted Email Domain Cash-Out Ring (protonmail.com / anonymous)",
-    "score": 0.32
-  },
-  "dsl_rule_draft": "IF risk_score > 0.8 AND (DEVICE_8C7405 IN neighbors OR DEVICE_309863 IN neighbors) THEN BLOCK_AND_PROPAGATE"
-}
-```
-
-</details>
+> **工程诚实注记（Critic 权衡观察）**：v2.0 引入 Critic 反方质询官后，有效打破了 v1.0 的模型高分锚定，将 12 条高分正常单的硬封禁误杀降至 0；同时也观察到当前 Critic 偏保守（24 案中将 23 案路由至 `GRAY` 阶梯挑战/人审、仅 1 案直接 `BLOCK`）。后续迭代可通过分层校准 Critic 的 `fp_likelihood` 阈值，在自动硬封禁召回率与误杀保护之间取得更优帕累托平衡。
 
 ---
 
-## 🚀 快速上手指南
+## 🗄️ SQL Data Agent + WikiRAG 实测发现
 
-根据你的使用场景，提供 **3 种开箱即用方式**：
+**A1 (`agents/sql_wiki_agent.py`)** 直接在 DuckDB 只读视图上执行 OOT 切片查询，并将验证后的 SQL 与业务口径自动编译沉淀至 [`knowledge_base/wiki/metrics/`](knowledge_base/wiki/metrics/)：
 
-### 方式一：30 秒零安装在线体验（推荐）
-
-1. 直接打开 **[FraudGraph-Risk-Agent 在线工作台](https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/)**；
-2. 在 **Tab 1** 拖动 `T1 (PASS/GRAY)` 与 `T2 (GRAY/BLOCK)` 双滑块，观察 OOT 精确率、召回率、误杀率以及右侧 **ROC / PR 曲线红点** 的实时联动；
-3. 切到 **Tab 2** 点击任意交易节点高亮 2 跳关联团伙，点击 **「模拟确认欺诈并回写传导」** 观看风险标签传播动画；
-4. 切到 **Tab 3** 切换不同高危/误报 Case，拖动 **What-If 反事实下拉框** 体验风险分层跳变，并在底部 **Harness Cypher 沙箱** 中测试写注入拦截；
-5. 按 **`⌘K` / `Ctrl+K`** 快速搜索任意交易或实体节点。
+- **图社区跨时间泛化铁证（`SQL-003`）**：仅基于 `train` 历史标签划分的高危 Louvain 社区（`≥8%`），在未来 8.8 万笔 OOT 交易上的**真实欺诈率达 `8.92%`**（\$107,604.62 资损），而低危社区（`<4%`）仅 **`2.23%`**——**跨时间 4.0× 真实风险区分度**！
+- **冷启动 vs 老客风险对比（`SQL-002`）**：冷启动实体（`uid_card_addr_tx_cnt = 0`）OOT 欺诈率 **`4.40%`**（\$405,216.13 资损），显著高于 5+ 次历史老客的 **`1.96%`**（2.25× 风险差）。
+- **高危邮箱域暴露（`SQL-001`）**：`live.com.mx` OOT 欺诈率 **`17.82%`**，`mail.com` 欺诈率 **`12.82%`**（\$7,410.00 资损）。
 
 ---
 
-### 方式二：纯云端 Google Colab 完整复现（零本地开发 / 零 Docker）
+## 🚀 快速上手（按需勾选 Agent 颗粒度）
 
-适合想从零重新下载 IEEE-CIS 数据集、重训模型并跑通多智能体评测的用户（推荐 Colab Pro L4/T4 GPU）：
+### 方式一：30 秒在线体验（零安装）
+直接访问 **[FraudGraph-Risk-Agent v2.0 在线工作台](https://deadcoderzzz.github.io/FraudGraph-Risk-Agent/)**：
+1. 顶部一键切换 **「🛡️ 运营取证视图」** 与 **「📊 算法策略视图」**；
+2. 在 **Tab 0** 点击 3 张场景卡片或拨动 5 个 Agent 开关，查看实时拓扑高亮、生成的 `team_config.yaml` 以及 DuckDB SQL 实测表；
+3. 在 **Tab 1** 拖动双阈值滑块实时计算 **\$ Saved 拦截资损** vs **误杀正常 GMV**；
+4. 在 **Tab 3** 查看 **正方 vs Critic 反方质询**，点击 **「确认欺诈 & 2 跳回写」** 或 **「标记误报豁免」** 体验审核队列闭环。
+
+### 方式二：按颗粒度命令行运行可插拔 Agent Team
 
 ```bash
-# 1. 在 Google Colab 挂载 Drive 后克隆仓库
-git clone https://github.com/Deadcoderzzz/FraudGraph-Risk-Agent.git /content/drive/MyDrive/FraudGraph-Risk-Agent
-cd /content/drive/MyDrive/FraudGraph-Risk-Agent
-
-# 2. 安装 Python 3.11+ 依赖（严格不含已归档的 langchain-mcp-adapters 与 scorecardpy）
+git clone https://github.com/Deadcoderzzz/FraudGraph-Risk-Agent.git
+cd FraudGraph-Risk-Agent
 pip install --prefer-binary -r requirements.txt
-
-# 3. 配置环境变量（或在 Colab 左侧 Secrets 添加 KAGGLE_KEY / DEEPSEEK_API_KEY）
-export KAGGLE_USERNAME="your_kaggle_username"
-export KAGGLE_KEY="your_kaggle_api_key"
+export PYTHONPATH=$(pwd)
 export DEEPSEEK_API_KEY="your_deepseek_api_key"
 
-# 4. 下载并解压 IEEE-CIS 数据集（需先在 Kaggle 竞赛页点击同意规则）
-kaggle competitions download -c ieee-fraud-detection -p data/raw
-unzip -o data/raw/ieee-fraud-detection.zip -d data/raw
+# 1. 仅运行 A1：SQL 取数 + 沉淀 WikiRAG（不触碰模型和研判）
+python -m agents.team_orchestrator --preset data_wiki --project-dir .
 
-# 5. 按序一键跑通 阶段一 → 阶段二 → 阶段三 → 阶段四
-export PYTHONPATH=$(pwd)
-python data/preprocess.py --project-dir .
-python -m modeling.optbinning_scorecard --project-dir .
-python -m modeling.graph_features --project-dir .
-python -m modeling.train_ablation --project-dir .
-python -m knowledge_base.build_kb --project-dir .
+# 2. 运行 A1+A2+A3：自动化分箱/图特征 + LightGBM 建模门禁 SOP
+python -m agents.team_orchestrator --preset auto_modeling --project-dir .
+
+# 3. 运行 A4+A5：高危案件 Parallel + Critic 回归评测 + 规则闭环
 python -m eval.run_eval --project-dir . --sample-size 24
-python -m eval.export_workbench_extras --project-dir .
+
+# 4. 全链路端到端 + 重新生成零 CDN 单文件工作台
+python -m agents.team_orchestrator --preset full_pipeline --project-dir .
 python -m dashboard.build_dashboard --project-dir .
 ```
 
-> **提示**：如果你使用 Linux/macOS，`pymilvus` 会自动使用内置的 **Milvus Lite** 文件模式，全程无需启动 Docker。
-
----
-
-### 方式三：本地生产栈部署（Docker Compose + FastAPI + Prometheus/Grafana）
-
-适合企业内网/本地服务器部署完整图库（Neo4j + GDS）、向量库（Milvus Standalone）与监控栈：
+### 方式三：本地生产栈（Docker Compose + FastAPI + Prometheus/Grafana）
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/Deadcoderzzz/FraudGraph-Risk-Agent.git
-cd FraudGraph-Risk-Agent
-
-# 2. 启动 Neo4j (含 GDS & APOC) + Milvus + Prometheus + Grafana
 docker compose up -d
-
-# 3. 安装 Python 3.11+ 依赖并启动 FastAPI 双引擎服务
-pip install -r requirements.txt
-export DEEPSEEK_API_KEY="your_deepseek_api_key"
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
-
-服务启动后可访问：
-- FastAPI 交互文档：`http://localhost:8000/docs`
-- Prometheus 指标端点：`http://localhost:8000/metrics`
-- Neo4j Browser：`http://localhost:7474`
-- Grafana 监控面板：`http://localhost:3000`（默认 `admin / admin`）
-
----
-
-## ⚡ API 调用示例
-
-```bash
-# 1. 毫秒级交易初筛评分（PASS / GRAY / BLOCK 路由）
-curl -X POST http://localhost:8000/score \
-  -H "Content-Type: application/json" \
-  -d '{"transaction_id": 3489000, "features": [117.0, 4.77, 0.0]}'
-
-# 2. 确认欺诈标签回写与 2 跳图谱风险传导
-curl -X POST http://localhost:8000/feedback \
-  -H "Content-Type: application/json" \
-  -d '{"transaction_id": 3489000, "seed_entity_ids": ["card:13926", "email:protonmail.com"], "confirmed_fraud": true}'
-
-# 3. 拉取 Prometheus 实时埋点指标
-curl http://localhost:8000/metrics
-```
-
----
-
-## 📂 项目目录结构
-
-```text
-FraudGraph-Risk-Agent/
-├── data/
-│   └── preprocess.py                # 阶段一：严格时间切分 70/15/15、UID 构造与防泄露聚合
-├── modeling/
-│   ├── optbinning_scorecard.py      # 阶段二：OptBinning WOE、评估指标、PSI 与反事实解释
-│   ├── graph_features.py            # 阶段二：Train-Only 异构共现图谱特征与高危子图导出
-│   ├── neo4j_gds_features.py        # 生产组件：Neo4j GDS PageRank / Louvain / FastRP
-│   └── train_ablation.py            # 阶段二：XGBoost & LightGBM 三组消融实验（支持 CUDA）
-├── knowledge_base/
-│   ├── build_kb.py                  # 阶段三：15 篇黑产 SOP + LightRAG + Milvus Lite 建库
-│   └── sop_docs/                    # SOP-001 ~ SOP-015 结构化风控案例库
-├── agents/
-│   ├── harness.py                   # 阶段三：Cypher 白名单 / 预算控制 / 证据防幻觉三道护栏
-│   ├── mcp_client.py                # 阶段三：基于 langchain[mcp] 的 mcp-neo4j-cypher 客户端
-│   └── workflow.py                  # 阶段三：LangGraph 四智能体研判流（含 Trace & SHA-256）
-├── feedback_loop/
-│   └── writeback.py                 # 阶段三：确认欺诈标签回写与 2 跳风险传导（本地/Neo4j 双兼容）
-├── app/
-│   └── main.py                      # 阶段三：FastAPI 双引擎服务 (/score /investigate /feedback /metrics)
-├── eval/
-│   ├── run_eval.py                  # 阶段三：24 案例回归评测 + 100 次 FastAPI 压测采样
-│   ├── export_workbench_extras.py   # 阶段四：ROC/PR 曲线、JS 特征漂移、What-If 分箱导出
-│   └── *.json                       # 全部 12 份真实运行产出的评估与取证 JSON
-├── dashboard/
-│   ├── build_dashboard.py           # 阶段四：零 CDN 单文件交互式取证工作台构建器
-│   └── fraudgraph_dashboard.html    # 可离线双击打开的单文件取证工作台 (288 KB)
-├── docs/
-│   ├── index.html                   # GitHub Pages 在线工作台入口
-│   ├── assets/                      # README 实景可视化截图
-│   └── generate_readme.py           # 动态实测文档生成脚本
-├── monitoring/
-│   └── prometheus.yml               # Prometheus 抓取配置
-├── docker-compose.yml               # Neo4j+GDS / Milvus / Prometheus / Grafana 一键栈
-└── requirements.txt                 # Python 3.11+ 严格依赖清单
-```
-
----
-
-## 🛡️ 工程铁律与防泄露保证
-
-1. **严禁随机划分**：严格按 `TransactionDT` 升序切分 `train (70%) / val (15%) / oot (15%)` 并在代码中加入边界单调断言。
-2. **仅训练集拟合**：`uid_card_addr` 交易频次/金额统计、OptBinning 分箱、类别编码词表、异构共现图边与 Louvain 社区欺诈率**全部仅使用 `train` 计算**，`val` / `oot` 仅做静态查表映射。
-3. **依赖与安全治理**：严禁使用已归档的 `langchain-mcp-adapters`（统一采用 `langchain[mcp]`）与 `scorecardpy`；所有 Cypher 查询必须通过只读白名单校验，所有报告引用的实体 ID 必须经过防幻觉校验并生成 `SHA-256` 审计指纹。
 
 ---
 
 ## 🙏 设计参考与致谢
 
-本项目的交互式取证工作台与评测体系融合借鉴了以下优秀开源社区的界面与工程理念：
-
-- **图谱取证与案件工作台**：[`fraudgraph-ai/fraudgraph`](https://github.com/fraudgraph-ai/fraudgraph)、[`checkmarble/marble`](https://github.com/checkmarble/marble)、[`OpenCTI-Platform/opencti`](https://github.com/OpenCTI-Platform/opencti)
-- **风控建模与反事实解释**：[`manasscodes/IEEE-CIS-Fraud-Detection`](https://github.com/manasscodes/IEEE-CIS-Fraud-Detection)、[`explainerdashboard`](https://github.com/oegedijk/explainerdashboard)
-- **LLM 可观测性与漂移评测**：[`Arize Phoenix`](https://github.com/Arize-ai/phoenix)、[`Langfuse`](https://github.com/langfuse/langfuse)、[`Evidently`](https://github.com/evidentlyai/evidently)
-
----
-
-<div align="center">
-
-如果这个项目对你的风控建模、图算法或 Multi-Agent 工程落地有帮助，欢迎点亮一颗 ⭐ **Star**！
-
-</div>
+- **Agent Team 编排与 SOP**：[`MetaGPT`](https://github.com/geekan/MetaGPT)、[`LangGraph`](https://github.com/langchain-ai/langgraph)、[`CrewAI`](https://github.com/crewAIInc/crewAI)、[`Microsoft RD-Agent`](https://github.com/microsoft/RD-Agent)
+- **SQL 语义层与 WikiRAG**：[`Canner/WrenAI`](https://github.com/Canner/WrenAI)、[`vanna-ai/vanna`](https://github.com/vanna-ai/vanna)
+- **风控取证工作台与评测**：[`fraudgraph-ai/fraudgraph`](https://github.com/fraudgraph-ai/fraudgraph)、[`checkmarble/marble`](https://github.com/checkmarble/marble)、[`OpenCTI`](https://github.com/OpenCTI-Platform/opencti)、[`Arize Phoenix`](https://github.com/Arize-ai/phoenix)、[`Evidently`](https://github.com/evidentlyai/evidently)
