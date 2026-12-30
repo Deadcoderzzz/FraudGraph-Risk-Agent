@@ -107,9 +107,92 @@ def compute_gray_threshold(t2: float) -> float:
 
 
 STUDIO_CSS = """
-body, .gradio-container { background-color: #090d16 !important; color: #e2e8f0 !important; }
-.dark, .gradio-container .block { background-color: #0f172a; border-color: #1e293b; }
-button.primary { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; color: #090d16 !important; font-weight: 700 !important; }
+:root, body, .dark, .gradio-container {
+  --body-background-fill: #090d16 !important;
+  --background-fill-primary: #0f172a !important;
+  --background-fill-secondary: #131c2e !important;
+  --block-background-fill: #0f172a !important;
+  --block-border-color: #1e293b !important;
+  --block-label-background-fill: #1e293b !important;
+  --block-label-text-color: #94a3b8 !important;
+  --block-title-text-color: #e2e8f0 !important;
+  --body-text-color: #e2e8f0 !important;
+  --body-text-color-subdued: #94a3b8 !important;
+  --input-background-fill: #0b1220 !important;
+  --input-border-color: #334155 !important;
+  --table-even-background-fill: #0f172a !important;
+  --table-odd-background-fill: #162033 !important;
+  --table-border-color: #1e293b !important;
+  --table-row-focus: #1e293b !important;
+  --checkbox-background-color: #1e293b !important;
+  --checkbox-background-color-selected: #0284c7 !important;
+  --checkbox-border-color: #475569 !important;
+  --checkbox-label-background-fill: #1e293b !important;
+  --checkbox-label-background-fill-selected: #0369a1 !important;
+  --checkbox-label-text-color: #e2e8f0 !important;
+  --checkbox-label-text-color-selected: #ffffff !important;
+  --button-secondary-background-fill: #1e293b !important;
+  --button-secondary-background-fill-hover: #334155 !important;
+  --button-secondary-border-color: #334155 !important;
+  --button-secondary-text-color: #e2e8f0 !important;
+  --button-cancel-background-fill: #7f1d1d !important;
+  --button-cancel-text-color: #fecaca !important;
+  --code-background-fill: #1e293b !important;
+  --border-color-primary: #1e293b !important;
+  --panel-background-fill: #0f172a !important;
+}
+body, .gradio-container {
+  background-color: #090d16 !important;
+  color: #e2e8f0 !important;
+  max-width: 1420px !important;
+  width: 97% !important;
+  margin: 0 auto !important;
+}
+.gradio-container table, .gradio-container thead, .gradio-container tbody,
+.gradio-container tr, .gradio-container th, .gradio-container td {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #1e293b !important;
+}
+.gradio-container tbody tr:nth-child(even) td { background-color: #162033 !important; }
+.gradio-container thead th { background-color: #1e293b !important; color: #38bdf8 !important; font-weight: 600 !important; }
+.gradio-container code, .gradio-container pre {
+  background-color: #1e293b !important;
+  color: #7dd3fc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+}
+.gradio-container .token, .gradio-container .wrap-inner .token {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #38bdf8 !important;
+}
+.gradio-container .file-preview, .gradio-container .file-preview * {
+  background-color: #162033 !important;
+  color: #e2e8f0 !important;
+}
+.gradio-container .tab-nav button {
+  color: #94a3b8 !important;
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+.gradio-container .tab-nav button.selected {
+  color: #38bdf8 !important;
+  border-bottom: 2px solid #38bdf8 !important;
+  background-color: #131c2e !important;
+  font-weight: 700 !important;
+}
+button.primary {
+  background: linear-gradient(90deg, #0284c7, #38bdf8) !important;
+  color: #090d16 !important;
+  font-weight: 700 !important;
+}
+button.stop {
+  background: linear-gradient(90deg, #991b1b, #dc2626) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
 """
 
 
@@ -228,25 +311,33 @@ def _read_wiki_catalog_df(project_dir: Path) -> pd.DataFrame:
 
 def _load_ieee_slice(project_dir: Path, preset: str) -> tuple[pd.DataFrame, str]:
     proc = project_dir / "data" / "processed"
-    tr_p, oo_p = proc / "train.parquet", proc / "oot.parquet"
-    if not tr_p.exists() and not oo_p.exists():
+    va_p, oo_p, tr_p = proc / "val.parquet", proc / "oot.parquet", proc / "train.parquet"
+    if not oo_p.exists() and not tr_p.exists():
         raise FileNotFoundError(
             f"未在 {proc} 找到预处理后的 IEEE-CIS Parquet 文件；请先运行 Stage 1 预处理，或直接上传自定义 CSV/Parquet。"
         )
-    if preset == "OOT 全量 (88,581 行)":
+    if preset == "OOT 全量 (88,581 行)" and oo_p.exists():
         df = pd.read_parquet(oo_p)
-        return df, f"IEEE-CIS OOT ({len(df):,} 行)"
+        return df, f"IEEE-CIS 连续 OOT ({len(df):,} 行)"
 
     cap = 20000 if "20,000" in preset else (50000 if "50,000" in preset else 100000)
-    # Chronological contiguous slice spanning late train + OOT for realistic temporal modeling
-    tr_df = pd.read_parquet(tr_p)
-    oo_df = pd.read_parquet(oo_p) if oo_p.exists() else pd.DataFrame()
-    n_tr = int(cap * 0.70)
-    n_oo = cap - n_tr
-    combined = pd.concat([tr_df.tail(n_tr), oo_df.head(n_oo)], ignore_index=True)
-    if "TransactionDT" in combined.columns:
-        combined = combined.sort_values(["TransactionDT", "TransactionID"]).reset_index(drop=True)
-    return combined, f"IEEE-CIS 时序抽样 ({len(combined):,} 行)"
+    # Use a contiguous chronological slice without skipping `val.parquet` or crossing the train-UID self-count boundary
+    if oo_p.exists():
+        oo_df = pd.read_parquet(oo_p)
+        if cap <= len(oo_df):
+            sliced = oo_df.head(cap).reset_index(drop=True)
+            return sliced, f"IEEE-CIS 连续时序切片 ({len(sliced):,} 行)"
+        if va_p.exists():
+            va_df = pd.read_parquet(va_p)
+            need = cap - len(oo_df)
+            combined = pd.concat([va_df.tail(need), oo_df], ignore_index=True)
+            if "TransactionDT" in combined.columns:
+                combined = combined.sort_values(["TransactionDT", "TransactionID"]).reset_index(drop=True)
+            return combined, f"IEEE-CIS 连续 Val+OOT ({len(combined):,} 行)"
+        return oo_df.reset_index(drop=True), f"IEEE-CIS 连续 OOT ({len(oo_df):,} 行)"
+
+    tr_df = pd.read_parquet(tr_p).tail(cap).reset_index(drop=True)
+    return tr_df, f"IEEE-CIS 连续 Train ({len(tr_df):,} 行)"
 
 
 def build_risk_studio(project_dir: Path | None = None):
@@ -723,6 +814,8 @@ def build_risk_studio(project_dir: Path | None = None):
     blocks_kwargs: dict[str, Any] = {"title": "FraudGraph Risk Agent Studio — 4-Agent 实时风控交互工作台"}
     studio_theme = _build_studio_theme()
     blocks_sig = inspect.signature(gr.Blocks.__init__)
+    if "fill_width" in blocks_sig.parameters:
+        blocks_kwargs["fill_width"] = True
     if "theme" in blocks_sig.parameters and studio_theme is not None:
         blocks_kwargs["theme"] = studio_theme
     if "css" in blocks_sig.parameters:
@@ -772,7 +865,7 @@ def build_risk_studio(project_dir: Path | None = None):
 
         with gr.Tabs():
             # ==================== TAB 1: Agent 1 SQL & WikiRAG ====================
-            with gr.Tab("① SQL 取数、可视化与 WikiRAG"):
+            with gr.Tab("① SQL 取数 & WikiRAG"):
                 gr.Markdown("用自然语言向 DuckDB 查数，自动校验只读白名单、给出 SQL 优化建议、生成交互图表，并将确认的口径沉淀进 **WikiRAG**。")
                 with gr.Row():
                     q_btn1 = gr.Button("🔥 高危邮箱欺诈率与资损", size="sm")
@@ -805,7 +898,7 @@ def build_risk_studio(project_dir: Path | None = None):
                         )
 
             # ==================== TAB 2: Agent 2 Mining, 5-Method Binning & Excel ====================
-            with gr.Tab("② 特征挖掘、5法分箱 (TGI/IV/WOE) 与图谱人群"):
+            with gr.Tab("② 5法分箱 (TGI/IV/WOE) & 图谱"):
                 gr.Markdown("在训练集前 70%（防泄露）上自由选择 5 种分箱方法，计算 **TGI / IV / WOE**，执行异构图谱社区挖掘，支持一键导出 **3-Sheet Excel** 与 AI 风险解读。")
                 with gr.Row():
                     mine_feats_dd = gr.Dropdown(
@@ -848,7 +941,7 @@ def build_risk_studio(project_dir: Path | None = None):
                 ai_mine_md = gr.Markdown("")
 
             # ==================== TAB 3: Agent 3 Model Training SOP ====================
-            with gr.Tab("③ 模型训练 SOP、Baseline 对比与阈值调优"):
+            with gr.Tab("③ 模型训练 SOP & 阈值调优"):
                 gr.Markdown("完整风控建模 SOP：**严格时间 OOT 切分 → 清洗编码 → 特征开关 → 多模型对比 → 实时阈值 FPR/精确率/资损仿真 → AI 选型建议**。")
                 with gr.Row():
                     with gr.Column(scale=1):
@@ -877,7 +970,7 @@ def build_risk_studio(project_dir: Path | None = None):
                         ai_model_advice_md = gr.Markdown("")
 
             # ==================== TAB 4: Agent 4 Forensics, Critic & Policy ====================
-            with gr.Tab("④ 异构图谱溯源、Critic 质询与策略输出"):
+            with gr.Tab("④ 图谱溯源 · Critic · HITL"):
                 gr.Markdown("承接 Tab 3 选定模型与阈值 `T2` 的高危队列：执行 **2–3 跳异构知识图谱溯源 → 正方 vs Critic 反方质询 → Harness 无幻觉核验 → YAML/DSL 策略生成 → HITL 真实回写**。")
                 with gr.Row():
                     with gr.Column(scale=1):
