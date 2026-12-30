@@ -22,7 +22,6 @@ import numpy as np
 import pandas as pd
 from optbinning import BinningProcess
 from sklearn.metrics import average_precision_score, roc_auc_score, roc_curve
-import toad
 
 
 CANDIDATE_NUMERIC_FEATURES = [
