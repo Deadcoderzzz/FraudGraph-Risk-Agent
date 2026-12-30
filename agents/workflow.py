@@ -152,7 +152,21 @@ def build_plotly_subgraph(graph_context: dict[str, Any]) -> go.Figure:
         if e["source"] in g and e["target"] in g:
             g.add_edge(e["source"], e["target"], weight=e.get("weight", 1), relation=e.get("relation", ""))
 
-    pos = nx.spring_layout(g, seed=42, k=1.4 / max(np.sqrt(len(nodes)), 1.0))
+    # Deterministic concentric radial layout (hop-0 TX at center, hop-1 inner ring, hop-2+ outer ring)
+    # Prevents label collisions and right-edge clipping common with spring layouts on star hubs
+    hop0 = [n["id"] for n in nodes if str(n.get("node_type", "")).lower() == "transaction" or int(n.get("hop", 0)) == 0]
+    hop1 = [n["id"] for n in nodes if n["id"] not in hop0 and int(n.get("hop", 1)) == 1]
+    hop2 = [n["id"] for n in nodes if n["id"] not in hop0 and n["id"] not in hop1]
+
+    pos: dict[str, tuple[float, float]] = {}
+    for idx, nid in enumerate(hop0):
+        pos[nid] = (0.0, 0.0) if len(hop0) == 1 else (0.35 * math.cos(2 * math.pi * idx / len(hop0)), 0.35 * math.sin(2 * math.pi * idx / len(hop0)))
+    for idx, nid in enumerate(hop1):
+        ang = math.pi / 2.0 + 2.0 * math.pi * idx / max(len(hop1), 1)
+        pos[nid] = (1.15 * math.cos(ang), 1.15 * math.sin(ang))
+    for idx, nid in enumerate(hop2):
+        ang = math.pi / 6.0 + 2.0 * math.pi * idx / max(len(hop2), 1)
+        pos[nid] = (2.35 * math.cos(ang), 2.35 * math.sin(ang))
 
     # Edges trace
     ex, ey = [], []
@@ -167,7 +181,7 @@ def build_plotly_subgraph(graph_context: dict[str, Any]) -> go.Figure:
             x=ex,
             y=ey,
             mode="lines",
-            line=dict(color="#475569", width=1.6),
+            line=dict(color="rgba(100,116,139,0.55)", width=1.4),
             hoverinfo="none",
             name="关联边",
         )
@@ -190,10 +204,16 @@ def build_plotly_subgraph(graph_context: dict[str, Any]) -> go.Figure:
         nt = str(n.get("node_type", "entity")).lower()
         grouped.setdefault(nt, []).append(n)
 
+    def _short_lbl(nid: str) -> str:
+        if len(nid) <= 14:
+            return nid
+        parts = nid.split("_")
+        return f"{parts[0][:6]}_{parts[-1][:6]}" if len(parts) >= 2 else nid[:13]
+
     for nt, nlist in grouped.items():
         nx_vals = [pos[n["id"]][0] for n in nlist]
         ny_vals = [pos[n["id"]][1] for n in nlist]
-        texts = [n["id"] for n in nlist]
+        texts = [_short_lbl(n["id"]) for n in nlist]
         hovers = [
             (
                 f"<b>{n['id']}</b> ({nt})<br>"
@@ -211,14 +231,14 @@ def build_plotly_subgraph(graph_context: dict[str, Any]) -> go.Figure:
                 mode="markers+text",
                 name=nt.upper(),
                 text=texts,
-                textposition="bottom center",
+                textposition="top center" if nt == "transaction" else "bottom center",
                 textfont=dict(size=10, color="#e2e8f0"),
                 hovertext=hovers,
                 hoverinfo="text",
                 marker=dict(
-                    size=22 if nt == "transaction" else 16,
+                    size=24 if nt == "transaction" else 17,
                     color=color_map.get(nt, "#f59e0b"),
-                    line=dict(color="#f8fafc", width=1.5),
+                    line=dict(color="#f8fafc", width=1.6),
                 ),
             )
         )
@@ -228,10 +248,10 @@ def build_plotly_subgraph(graph_context: dict[str, Any]) -> go.Figure:
         template="plotly_dark",
         paper_bgcolor="#0f172a",
         plot_bgcolor="#090d16",
-        height=400,
-        margin=dict(l=16, r=16, t=46, b=16),
-        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+        height=430,
+        margin=dict(l=24, r=24, t=54, b=24),
+        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-3.1, 3.1]),
+        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-3.0, 3.0], scaleanchor="x", scaleratio=1),
         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
     )
     return fig
