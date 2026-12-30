@@ -204,6 +204,8 @@ def run_stage3_evaluation(project_dir: Path, sample_size: int = 24) -> dict[str,
     completion_tokens_list: list[int] = []
     citation_pass_cnt = 0
     harness_flag_cnt = 0
+    hitl_required_cnt = 0
+    critic_downgrade_cnt = 0
     consistent_cnt = 0
 
     for idx, (_, row) in enumerate(sample_df.iterrows(), start=1):
@@ -226,8 +228,13 @@ def run_stage3_evaluation(project_dir: Path, sample_size: int = 24) -> dict[str,
         cit_passed = bool(hr["citation_check"]["passed"])
         if cit_passed:
             citation_pass_cnt += 1
-        if hr["needs_manual_review"]:
+        if not cit_passed or not hr.get("budget_guard_passed", True):
             harness_flag_cnt += 1
+        if pr.get("hitl_required", False):
+            hitl_required_cnt += 1
+        cr_rep = res.get("critic_report", {})
+        if cr_rep.get("recommended_override") in {"DOWNGRADE_TO_GRAY", "DOWNGRADE_TO_PASS"}:
+            critic_downgrade_cnt += 1
 
         # Consistency check: true fraud -> BLOCK/GRAY (non-PASS); normal -> PASS/GRAY (not hard BLOCK) or aligned
         agent_level = pr["risk_level"]
@@ -273,6 +280,8 @@ def run_stage3_evaluation(project_dir: Path, sample_size: int = 24) -> dict[str,
                     "confidence": pr["confidence"],
                     "summary": pr["summary"],
                     "action": pr["action"],
+                    "hitl_required": bool(pr.get("hitl_required", False)),
+                    "critic_report": res.get("critic_report", {}),
                     "dsl_rule_draft": pr["dsl_rule_draft"],
                     "yaml_rule_draft": pr["yaml_rule_draft"],
                     "evidence_chain": pr["evidence_chain"],
@@ -307,10 +316,13 @@ def run_stage3_evaluation(project_dir: Path, sample_size: int = 24) -> dict[str,
 
     eval_metrics = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "architecture_version": "v2.0_parallel_critic_hitl",
         "sample_count": len(eval_cases),
         "true_fraud_count": int(sum(c["true_label"] for c in eval_cases)),
         "normal_fp_count": int(sum(1 - c["true_label"] for c in eval_cases)),
         "decision_consistency_rate": round(consistent_cnt / n_cases, 4),
+        "critic_downgrade_count": critic_downgrade_cnt,
+        "hitl_approval_required_count": hitl_required_cnt,
         "evidence_citation_compliance_rate": round(citation_pass_cnt / n_cases, 4),
         "harness_review_flag_count": harness_flag_cnt,
         "cypher_redteam_tested": len(CYPHER_REDTEAM_QUERIES),
